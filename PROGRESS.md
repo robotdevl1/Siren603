@@ -13,7 +13,10 @@
 - **2026-12-22: the still pictures in right colours, no more dropped frames in the
   attract mode**: the tile chip's slow writes and the Real3D's ping-pong bit
   (core603, set in `src/timing.h`; TECHNICAL 4).
-- **Next**: the picture's open item (white boxes round the condition texts; TECHNICAL 4), then scenes of the game itself.
+- **2026-12-22: no white boxes round the condition texts, the logo in its right
+  colours** (TECHNICAL 4), and core603's new renderer with the bump: 3D resolution,
+  ambient occlusion, HDR, the Quality setting; bloom now off by default.
+- **Next**: scenes of the game itself against Supermodel; live shadows after.
 
 ## The stages (details: the maintainer's plan)
 

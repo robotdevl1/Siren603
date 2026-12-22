@@ -89,8 +89,7 @@ Supermodel is the reference for this game's effects.
   dark (~8583-8813) and the skyline (~9504) at their right height.
 - **The ambulance drawn many times over** (~7860-7910) is the game's own wipe:
   Supermodel draws the same row of copies.
-- **Open**: white boxes round the condition texts (8066, 8123: "Pale face");
-  Supermodel shows the letters alone.
+- The condition texts' white boxes: fixed, below.
 - The frame numbers above are from before the board's timing below; the same
   scenes now come up to ~1400 frames sooner late in the attract mode.
 
@@ -121,6 +120,24 @@ Supermodel is the reference for this game's effects.
   end. **Open**: whether the board tears there too (a guess: yes).
 - Supermodel's own still pictures were not caught (its clock runs differently;
   shots at 159.8 and 160.85 s come before them).
+
+### The condition texts, and the logo's colours (2026-12-22)
+- **What was wrong**: "Pale face", "Dyspnea" and the others (now frames
+  ~7140-7280) stood in white boxes. Each is one flat card, 256 x 64, format 7
+  (4444), its texture right (alpha 0 round the letters), its own colour solid,
+  with the Real3D's highlight on. Our highlight raised the alpha of the whole
+  card. "Condition stable" is the one with smooth shading, so its highlight
+  was small and it had no box. Fixed in the core (its TECHNICAL 5c "The
+  highlight on a clear texture"), core e9f32d7.
+- Checked: 80 attract pictures (every 120 frames to 9600), old shader against
+  new on the old core: byte-equal, none being of the texts; the texts at
+  7140-7280 without boxes.
+- **The tile layers' colour offsets** came with the same bump (core TECHNICAL 5).
+  The game leaves +0x10 on layers 2 and 3 all through the logo's screen, so
+  the logo is paler than we drew it: its green panel is now 205938, as
+  Supermodel's, where it was 003918. Both pairs go to ~0x58-0x5D for
+  a moment as scenes change (1200, 4680), and whiten the words; Supermodel
+  has the same rule, those frames not compared with its picture.
 
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
