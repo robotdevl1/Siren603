@@ -48,7 +48,7 @@ Local paths and folders off limits: @CLAUDE.local.md
 | `src/main.cpp`, `src/headless_main.cpp` | the window `build/siren603`, the headless tool `build/siren603_headless` |
 | `tools/romsets.json` | MAME's ROM table for `eca` (facts: chip names, CRCs, sizes) |
 | `tools/dev/program_map.csv` | the program's addresses and our notes (no code bytes) |
-| `.claude/rules/`, `.claude/skills/` | area notes; skills `study-routine`, `mame-reference`, `check-exact` |
+| `.claude/rules/`, `.claude/skills/` | area notes; skills `study-routine`, `mame-reference`, `check-exact`, `token-check` |
 | `PROGRESS.md`, `TECHNICAL.md` | features, status, decisions; findings |
 | `local/`, `CLAUDE.local.md` | the maintainer's notes: `HANDOVER.md`, `plans/` (not in git) |
 | `core603.conf` | what the core's tools read of this game |
@@ -82,6 +82,10 @@ ctest --test-dir build                      # the core's tests
    (counts, `head`, `tail`, `grep`), never raw dumps, long logs or listings;
    one contact sheet instead of many pictures; long runs (MAME) in the
    background.
+   Every request re-reads the whole context, so also: **independent commands go
+   together** in one reply (or one Bash call); find the lines with `grep -n`, then
+   read that range once (about 150 lines at most); past about 120k of context, finish
+   the step in hand, hand over and advise `/clear`. Usage check: skill `token-check`.
 4. **Log every finding** in TECHNICAL.md, or about the board in
    `core/docs/TECHNICAL.md` (committed in the core first): what, where, how
    found, own words, each under its own `###` heading. Program facts in
