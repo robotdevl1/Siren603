@@ -1,0 +1,106 @@
+# CLAUDE.md: lasting knowledge for Siren603
+
+A native PC port of **Emergency Call Ambulance** (Sega Model 3 Step 2.1, 1999;
+MAME `eca`), built on **core603** (`core/`, a git submodule; public at
+`robotdevl1/core603`). Sister project: `../Cab603` (Daytona USA 2, Scud Race
+Plus), the full example of a game on the core. Begun 2026-12-22 from the
+core's test app (`core/tests/app`).
+
+Loaded on every request: keep it under ~130 lines. Area notes live in
+`.claude/rules/` (loaded only with those files), procedures in
+`.claude/skills/` (loaded when used). Start a session with `local/HANDOVER.md`'s
+**Current stage** only (`sed -n '/^## Current stage/,/^## Done/p' local/HANDOVER.md`;
+its **Hand-over** block first; `local/` is the maintainer's, not in git),
+`git status`, `git log --oneline -5`. Read TECHNICAL.md and
+`core/docs/TECHNICAL.md` by section (`grep -n '^##'`), never whole; the core's
+rules: `core/CLAUDE.md`, `core/.claude/rules/`; how a game uses it:
+`core/README.md`. Nothing important may live only in a conversation.
+Local paths and folders off limits: @CLAUDE.local.md
+
+## What may be shared, and the clean room
+
+- **The program holds no part of any game.** The player gives their zip;
+  everything else is made on their machine. Never committed: ROMs or anything
+  decoded, extracted or translated from them (`roms/`, `data/`, `cache/`,
+  `build*/`, `out/`, `save/`, `dist/`, `ref/`), captures, disassembly.
+- **Clean room**: our own code. MAME (BSD-3) may be adapted with credit;
+  Supermodel (GPL-3) read and run, never copied or translated. Other people's
+  Model 3 ports or recompilations are not used at all (code, tools, docs,
+  layouts, names, or running their builds). `../Cab603` and
+  `../SegaBassNative` (Reel603) are ours: use their code and docs freely.
+- The core names no game: what is only this game's goes in `src/`, through the
+  hooks. A core change is committed in core603 first (checked against Cab603:
+  its tests and `tools/dev/regress.sh`), then the submodule bumped.
+- Commits as `robotdevl1 <360178232+robotdevl1@users.noreply.github.com>`
+  (set in this repository's git config; the machine's global one is **not** it).
+  Never anything naming the maintainer. MIT, holder "robotdevl1".
+- **No GitHub repository yet**: making one or pushing is the maintainer's call.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `core/` | core603, the submodule |
+| `src/game_module.*` | the game's `app::GameModule`; every hook still empty |
+| `src/main.cpp`, `src/headless_main.cpp` | the window `build/siren603`, the headless tool `build/siren603_headless` |
+| `tools/romsets.json` | MAME's ROM table for `eca` (facts: chip names, CRCs, sizes) |
+| `tools/dev/program_map.csv` | the program's addresses and our notes (no code bytes) |
+| `.claude/rules/`, `.claude/skills/` | area notes; skills `study-routine`, `mame-reference`, `check-exact` |
+| `PROGRESS.md`, `TECHNICAL.md` | features, status, decisions; findings |
+| `local/`, `CLAUDE.local.md` | the maintainer's notes: `HANDOVER.md`, `plans/` (not in git) |
+| `core603.conf` | what the core's tools read of this game |
+| `src/android/` | the Android app's part (not tried yet; its activity is not written) |
+| `ref/mame-src` | link to Cab603's MAME 0.289 source (not in git) |
+
+## Commands
+
+```
+./build.sh                                  # unpacks roms/eca.zip into data/eca/, then builds
+build/siren603_headless --frames 1800 --shot-every 300 --out out/r --save out/s --no-sound   # tile layers only; --gpu for the 3D
+timeout 60 build/siren603 --save out/w --size 960x540
+ctest --test-dir build                      # the core's tests
+```
+
+## How to work
+
+1. **One task per session**: do it, test, update the docs, commit; then the
+   user can `/clear` (cheap) rather than `/compact`. **End every task with a
+   hand-over**: rewrite the **Hand-over** block at the top of
+   `local/HANDOVER.md`'s Current stage (date and branch, what was just done
+   with its commit, **Next**: the one next task with its first commands and
+   where its plan lives, what waits on the maintainer); the old block moves to
+   the top of Done; the last reply says it is ready for `/clear`.
+   **"continue"** after a `/clear` means: read that block (and `git status`,
+   `git log -3`) and do its Next task without asking again, unless it waits
+   on the maintainer.
+2. **Find out, don't guess**: MAME has the hardware (skill `mame-reference`);
+   Supermodel second. Guesses are written as guesses.
+3. **Keep the context small**: facts from commands that print a few lines
+   (counts, `head`, `tail`, `grep`), never raw dumps, long logs or listings;
+   one contact sheet instead of many pictures; long runs (MAME) in the
+   background.
+4. **Log every finding** in TECHNICAL.md, or about the board in
+   `core/docs/TECHNICAL.md` (committed in the core first): what, where, how
+   found, own words, each under its own `###` heading. Program facts in
+   `tools/dev/program_map.csv`. PROGRESS.md when an item opens or closes;
+   README when the player's view changes; this file and the rules when a
+   rule, command or layout changes. Correct a wrong note at once.
+5. **Test in the real program** and look at the pictures; say what was and
+   was not checked. Test windows pop up on the maintainer's desktop: short
+   (`timeout`), `--size 960x540`, `--unthrottled`. Never send XTest keys; a
+   uinput pad may be used.
+6. Architecture changes: plan first (plan mode, `local/plans/`), then build.
+7. Commit after each step: one subject, plain English with specifics, the
+   session's attribution lines at the end.
+
+## Gotchas
+
+- Development is on a low-end Intel laptop (HD 620); looks and speed are aimed
+  at a Radeon 780M mini PC. Keep the laptop working.
+- Python here has `python-pillow` and `python-numpy`; `magick` and ffmpeg too.
+
+## Compact instructions
+
+When compacting keep: the task in hand and its next step, the last finding or
+failure (numbers, addresses), files changed and not yet committed, and any
+decision the maintainer made. Drop tool output already written into the docs.

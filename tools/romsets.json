@@ -1,0 +1,428 @@
+{
+ "source": "MAME 0.289 src/mame/sega/model3.cpp (BSD-3-Clause)",
+ "sets": {
+  "eca": {
+   "step": "2.1",
+   "cpu_mhz": 166,
+   "security": "315-5881",
+   "music": null,
+   "rombank2": false,
+   "description": "Emergency Call Ambulance (Export)",
+   "parent": null,
+   "key_5881": "2923aa91",
+   "scsi": null,
+   "regions": [
+    {
+     "tag": "user1",
+     "size": 142606336,
+     "big_endian": true,
+     "erase": false,
+     "ops": [
+      {
+       "op": "load",
+       "name": "epr-22903.17",
+       "offset": 6,
+       "size": 2097152,
+       "crc": "53882217",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "epr-22904.18",
+       "offset": 4,
+       "size": 2097152,
+       "crc": "0ff828a8",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "epr-22905.19",
+       "offset": 2,
+       "size": 2097152,
+       "crc": "9755dd8c",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "epr-22906.20",
+       "offset": 0,
+       "size": 2097152,
+       "crc": "7f6426fc",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "mpr-22870.1",
+       "offset": 8388614,
+       "size": 4194304,
+       "crc": "52054043",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "mpr-22871.2",
+       "offset": 8388612,
+       "size": 4194304,
+       "crc": "cf5bb5b5",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "mpr-22872.3",
+       "offset": 8388610,
+       "size": 4194304,
+       "crc": "4fde63a1",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "mpr-22873.4",
+       "offset": 8388608,
+       "size": 4194304,
+       "crc": "dd406330",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "mpr-22874.5",
+       "offset": 25165830,
+       "size": 4194304,
+       "crc": "5e990497",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "mpr-22875.6",
+       "offset": 25165828,
+       "size": 4194304,
+       "crc": "1bb5c018",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "mpr-22876.7",
+       "offset": 25165826,
+       "size": 4194304,
+       "crc": "a7561249",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "mpr-22877.8",
+       "offset": 25165824,
+       "size": 4194304,
+       "crc": "e53b8764",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "epr-22882.13",
+       "offset": 58720262,
+       "size": 4194304,
+       "crc": "b161416f",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "epr-22883.14",
+       "offset": 58720260,
+       "size": 4194304,
+       "crc": "86d90148",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "epr-22884.15",
+       "offset": 58720258,
+       "size": 4194304,
+       "crc": "254c3b63",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      },
+      {
+       "op": "load",
+       "name": "epr-22885.16",
+       "offset": 58720256,
+       "size": 4194304,
+       "crc": "3525b46d",
+       "group": 2,
+       "reverse": true,
+       "skip": 6
+      }
+     ]
+    },
+    {
+     "tag": "user3",
+     "size": 33554432,
+     "big_endian": false,
+     "erase": false,
+     "ops": [
+      {
+       "op": "load",
+       "name": "mpr-22854.26",
+       "offset": 2,
+       "size": 4194304,
+       "crc": "97a23d16",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22855.27",
+       "offset": 0,
+       "size": 4194304,
+       "crc": "7249cdc9",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22856.28",
+       "offset": 6,
+       "size": 4194304,
+       "crc": "9c0d1d1b",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22857.29",
+       "offset": 4,
+       "size": 4194304,
+       "crc": "44e6ce2b",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22858.30",
+       "offset": 10,
+       "size": 4194304,
+       "crc": "0af40aae",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22859.31",
+       "offset": 8,
+       "size": 4194304,
+       "crc": "c64f0158",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22860.32",
+       "offset": 14,
+       "size": 4194304,
+       "crc": "053af14b",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22861.33",
+       "offset": 12,
+       "size": 4194304,
+       "crc": "d26343da",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      }
+     ]
+    },
+    {
+     "tag": "user4",
+     "size": 33554432,
+     "big_endian": false,
+     "erase": false,
+     "ops": [
+      {
+       "op": "load",
+       "name": "mpr-22862.34",
+       "offset": 2,
+       "size": 4194304,
+       "crc": "38347c14",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22863.35",
+       "offset": 0,
+       "size": 4194304,
+       "crc": "28b558e6",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22864.36",
+       "offset": 6,
+       "size": 4194304,
+       "crc": "31ed02f6",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22865.37",
+       "offset": 4,
+       "size": 4194304,
+       "crc": "3e3a211a",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22866.38",
+       "offset": 10,
+       "size": 4194304,
+       "crc": "a863a3c8",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22867.39",
+       "offset": 8,
+       "size": 4194304,
+       "crc": "1ce6c7b2",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22868.40",
+       "offset": 14,
+       "size": 4194304,
+       "crc": "2db40cf8",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      },
+      {
+       "op": "load",
+       "name": "mpr-22869.41",
+       "offset": 12,
+       "size": 4194304,
+       "crc": "c6d62634",
+       "group": 2,
+       "reverse": false,
+       "skip": 14
+      }
+     ]
+    },
+    {
+     "tag": "audiocpu",
+     "size": 524288,
+     "big_endian": false,
+     "erase": false,
+     "ops": [
+      {
+       "op": "load",
+       "name": "epr-22886.21",
+       "offset": 0,
+       "size": 524288,
+       "crc": "374ec1c6",
+       "group": 2,
+       "reverse": true,
+       "skip": 0
+      }
+     ]
+    },
+    {
+     "tag": "samples",
+     "size": 16777216,
+     "big_endian": true,
+     "erase": false,
+     "ops": [
+      {
+       "op": "load",
+       "name": "mpr-22887.22",
+       "offset": 0,
+       "size": 4194304,
+       "crc": "7d04a867",
+       "group": 2,
+       "reverse": true,
+       "skip": 0
+      },
+      {
+       "op": "load",
+       "name": "mpr-22889.24",
+       "offset": 4194304,
+       "size": 4194304,
+       "crc": "4f9ba45d",
+       "group": 2,
+       "reverse": true,
+       "skip": 0
+      },
+      {
+       "op": "load",
+       "name": "mpr-22888.23",
+       "offset": 8388608,
+       "size": 4194304,
+       "crc": "018fcf22",
+       "group": 2,
+       "reverse": true,
+       "skip": 0
+      },
+      {
+       "op": "load",
+       "name": "mpr-22890.25",
+       "offset": 12582912,
+       "size": 4194304,
+       "crc": "b638bd7c",
+       "group": 2,
+       "reverse": true,
+       "skip": 0
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
