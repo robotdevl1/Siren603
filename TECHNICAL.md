@@ -139,6 +139,18 @@ Supermodel is the reference for this game's effects.
   a moment as scenes change (1200, 4680), and whiten the words; Supermodel
   has the same rule, those frames not compared with its picture.
 
+### The first case against Supermodel (2026-12-22)
+- Same presses (`RACE`, gas from 2750), a picture every 60 frames, 600-4560, in
+  both (Supermodel through `vpad.py --fps 57.524`). Ours runs ~10 frames ahead
+  in the opening scenes, ~35 once driving. The drives stay alike to the end,
+  wall touches included; the patient's pictures and words then differ.
+- **Fixed in the core** (its TECHNICAL 5 "Translucency layers: layer 0's
+  glass"): the car's far windows, murky through the near ones (1285-1335,
+  1540-1550). Old against new, 85 pictures of 1200-4560: 16 the same, the
+  largest changes there (6%); the ambulance's shadow at 2760 is one even tone.
+- **Not faults**: the arrows by the road (~4260 on) pulse yellow to red, the
+  turn sign blinks: a single pair of pictures can show either.
+
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
 ~2800 (`RACE` in `core603.conf`). The recompiler is exact over 3600 frames of it

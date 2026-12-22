@@ -33,3 +33,11 @@ Its second against our frame: 160.85 s is just before our still pictures (~8940)
 57.524 frames a second from there, roughly (the old "+ 760" was before `src/timing.h`). Interrupt Supermodel itself, not
 `vpad.py`, or it saves no NVRAM. Ours for the same scenes: `--shot F,.. --dump-3d`
 once, then `--from-3d FILE.pic` after each change to the renderer (seconds).
+
+**A game in Supermodel**, our frames as the clock (`RACE`'s presses; ~90 s, real time):
+```
+(sleep 90; pkill -INT -x supermodel) & python3 ../../core/tools/dev/vpad.py --fps 57.524 \
+  --press "700:coin,1000-1010:gas,2750-99999:gas" --shots $(seq -s, 600 60 4560) --shot-dir ../../out/smg \
+  -- ./supermodel ROMs/eca.zip -no-sound -no-dsb -true-hz -no-vsync
+```
+Shots at least 58 frames apart. Ours is ~10 frames ahead in the scenes, ~35 driving.

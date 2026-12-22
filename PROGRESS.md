@@ -16,7 +16,10 @@
 - **2026-12-22: no white boxes round the condition texts, the logo in its right
   colours** (TECHNICAL 4), and core603's new renderer with the bump: 3D resolution,
   ambient occlusion, HDR, the Quality setting; bloom now off by default.
-- **Next**: scenes of the game itself against Supermodel; live shadows after.
+- **2026-12-22: the first case against Supermodel** (to frame 4560): the car's far
+  windows no longer murky through the near ones (core603; TECHNICAL 4).
+- **Next**: the rest of the first case and the other cases against Supermodel;
+  live shadows after.
 
 ## The stages (details: the maintainer's plan)
 
