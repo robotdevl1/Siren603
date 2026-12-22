@@ -10,3 +10,6 @@ address,name,what,how found
 0x1F036C,game_mode,1 after the power-on check (guess: the mode),fn.py
 0x1F0370,check_step,the power-on check's step,fn.py
 0x1F037C,check_timer,the power-on check's frame counter,fn.py
+0x2CB60,attract_step,attract mode: watches for enough credits (0xCD128); sets game_mode 6 when done,fn.py
+0xCD128,credits_enough,1 if the credits in the backup RAM (offset 0x1E141) pay for a game,fn.py
+0x1E0127,coin_setting,the coin/credit setting; 0x1B handled apart (guess: free play),M3_RAM_WATCH; fn.py

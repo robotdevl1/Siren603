@@ -1,5 +1,5 @@
 // Siren603's game: app::GameModule (core/src/core/app/game_module.h) for
-// Emergency Call Ambulance (MAME `eca`). Every hook still does nothing, as in
+// Emergency Call Ambulance (MAME `eca`). Most hooks still do nothing, as in
 // core603's test app it began from; fill them as the game needs. Our code (MIT).
 #pragma once
 #include "core/app/game_module.h"
@@ -8,6 +8,7 @@
 #include "core/ui/logo.h"
 #include "core/ui/settings.h"
 #include "core/video/wide_layout.h"
+#include "backup.h"
 #include "cabinet.h"
 
 namespace siren {
@@ -40,7 +41,10 @@ struct Wide : m3::WideLayout {
 
 struct Headless : app::HeadlessGame {
     ui::LogoBoard logo_board() override { return {}; }
-    void inputs(m3::Model3& b) override { cabinet_connect(b); }
+    void inputs(m3::Model3& b) override {
+        if (b.frame == 0) backup_counters_ready(b);   // (the headless tool has no eeprom_in)
+        cabinet_connect(b);
+    }
 };
 
 class Module : public app::GameModule {
@@ -82,7 +86,7 @@ public:
     app::Link link() const override { return app::Link::NONE; }
     bool before_restart(m3::Model3&) override { return true; }
     void set_loaded(m3::Model3&) override {}
-    void eeprom_in(m3::Model3&, bool) override {}
+    void eeprom_in(m3::Model3& b, bool) override { backup_counters_ready(b); }
     void link_start(m3::Model3&) override {}
     void music(int) override {}
     bool hold(m3::Model3&) override { return false; }

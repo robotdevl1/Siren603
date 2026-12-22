@@ -5,11 +5,13 @@
 - **2026-12-22: it boots and plays** in the window and the headless tool: the
   cabinet check answered (`src/cabinet.h`, TECHNICAL 2), the first case driven,
   game over reached, sound made. 99% of arcade speed on the HD 620.
-- **Next**: why no attract mode comes (TECHNICAL 2), then the picture.
+- **2026-12-22: the attract mode comes**: a new save's coin counters are cleared
+  (`src/backup.h`, TECHNICAL 2); older saves are put right too.
+- **Next**: the picture.
 
 ## The stages (details: the maintainer's plan)
 
-1. **First boot**: done but for the attract mode, which does not come.
+1. **First boot**: done.
 2. **Picture**: tile layers and 3D against MAME and Supermodel.
 3. **Sound**: the SCSPs (this game has no music board).
 4. **Controls and settings**: wheel, pedals, VIEW, shift; the game's own

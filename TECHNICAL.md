@@ -51,12 +51,26 @@ and which neither MAME nor our core models. Read with `fn.py`, checked with
   frame is too late (0xF1 fails); the last byte, 0xFF, counts too.
 - What else the game sends the cabinet in play (motion) is not studied.
 
-### No attract mode yet (open)
-With no input at all, from a new EEPROM or a saved one, the game goes from the
-check straight to "Please Select An Ambulance", plays the first case with
-nobody driving, shows Game Over at ~9600 and selects again. MAME does the
-same (40 s seen). A setting (free play?) or an input we leave at a wrong level:
-not known.
+### The attract mode, and a blank backup RAM (`src/backup.h`)
+Until 2026-12-22 the game went from the check straight to "Please Select An
+Ambulance". Cause: a new backup RAM is all 0xFF (ours and MAME's), which the
+game takes for coins paid. It checks the settings and tables there and writes
+them itself, but not the coin counters.
+- Backup RAM offsets: 0x1E020-0x1E11F the settings (two copies, as the
+  EEPROM); 0x1E120 on, counters: 0x1E141 credits (at most 9: 45 coins gave 9),
+  0x1E140 stays 0xFF until cleared (guess: coins towards a credit). The credit
+  check is at 0xCD128. Bookkeeping read -1 for each coin count.
+- Found with the TEST menu's Bookkeeping, then its BACKUP DATA CLEAR (YES),
+  after which the title, demo drive, how to play and best officers all come.
+- Ours: when 0x1E140 is 0xFF, 0x1E120 to the end is set to 0 before the game
+  runs. That also puts right saves made before this. Credits left at power off
+  are kept (2 stayed 2).
+- MAME shows the same fault and starts from the same 0xFF; its own BACKUP DATA
+  CLEAR was not tried.
+- One coin starts the select by itself, with no Start press.
+- TEST menu: it opens on EXIT; SERVICE moves down (7 presses: GAME ASSIGNMENTS,
+  8: COIN ASSIGNMENTS, 11: BOOKKEEPING), TEST chooses. Coin setting 27 (0x1E0127
+  = 0x1B) is handled apart, wanting Start (guess: free play).
 
 ## 3. Sound (first look, 2026-12-22)
 
