@@ -8,10 +8,11 @@ MAME 0.289 (`/usr/bin/mame`) runs at a fraction of real speed: run it **in the
 background** and look at a contact sheet. It does not repeat frame for frame.
 `eca` is NOT WORKING there: judge by what it shows, and write down what differs.
 
-Not tried for `eca` yet; adapted from Cab603's, correct it at the first use:
+Used 2026-12-22 (65% of real speed on the laptop; `segabill.zip`, which MAME
+wants, is in Cab603's `roms/`; without PRESS no input is made):
 ```
 mkdir -p out && SHOT_EVERY=300 PRESS="1300-1305:IN0:Coin 1,1400-1405:IN0:1 Player Start" \
-  mame eca -rompath roms -video none -sound none -nothrottle -seconds_to_run 60 \
+  mame eca -rompath "roms;../Cab603/roms" -video none -sound none -nothrottle -seconds_to_run 60 \
   -snapshot_directory ref/mame-snap -snapname 'eca/f%i' -cfg_directory ref/mame-cfg \
   -nvram_directory ref/mame-nv -autoboot_script core/tools/mame/shots.lua -noplugins > out/mame.log 2>&1
 ```

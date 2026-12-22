@@ -41,7 +41,8 @@ Local paths and folders off limits: @CLAUDE.local.md
 | Path | What |
 |---|---|
 | `core/` | core603, the submodule |
-| `src/game_module.*` | the game's `app::GameModule`; every hook still empty |
+| `src/game_module.*` | the game's `app::GameModule`; hooks empty but `inputs` |
+| `src/cabinet.h` | the cabinet board's answers at power on (TECHNICAL 2) |
 | `src/main.cpp`, `src/headless_main.cpp` | the window `build/siren603`, the headless tool `build/siren603_headless` |
 | `tools/romsets.json` | MAME's ROM table for `eca` (facts: chip names, CRCs, sizes) |
 | `tools/dev/program_map.csv` | the program's addresses and our notes (no code bytes) |

@@ -8,6 +8,7 @@
 #include "core/ui/logo.h"
 #include "core/ui/settings.h"
 #include "core/video/wide_layout.h"
+#include "cabinet.h"
 
 namespace siren {
 
@@ -39,6 +40,7 @@ struct Wide : m3::WideLayout {
 
 struct Headless : app::HeadlessGame {
     ui::LogoBoard logo_board() override { return {}; }
+    void inputs(m3::Model3& b) override { cabinet_connect(b); }
 };
 
 class Module : public app::GameModule {
@@ -86,7 +88,7 @@ public:
     bool hold(m3::Model3&) override { return false; }
     bool booted(m3::Model3&) override { return true; }
     bool fast(m3::Model3&) override { return false; }
-    void inputs(m3::Model3&) override {}
+    void inputs(m3::Model3& b) override { cabinet_connect(b); }
     void after_frame(m3::Model3&) override {}
     void scene(m3::Model3&, m3::Scene&) override {}
     std::string slow_status(m3::Model3&) override { return ""; }
