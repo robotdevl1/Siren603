@@ -19,3 +19,16 @@ mkdir -p out && SHOT_EVERY=300 PRESS="1300-1305:IN0:Coin 1,1400-1405:IN0:1 Playe
 Inputs: `AN0` wheel (0x80 centre), `AN1` gas, `AN2` brake. Snapshots are numbered
 by shot, not by frame. CPU trace: `core/tools/mame/trace.lua`. A linked-cabinet
 setting may need SINGLE first, as Daytona 2's (Cab603's skill of this name).
+
+**The attract mode** needs the backup RAM's counters cleared: use
+`-nvram_directory ref/mame-nv-clear` (`backup` with 0x1E120 on set to 0).
+
+**Supermodel** (better than MAME for this game's effects; read and run only): our
+copy in `ref/supermodel/`, its attract mode in real time, no inputs, from there:
+```
+(sleep 185; pkill -INT -x supermodel) & python3 ../../core/tools/dev/vpad.py --shots $(seq -s, 116 1 172) \
+  --shot-dir ../../out/sm1 -- ./supermodel ROMs/eca.zip -no-sound -no-dsb -true-hz -no-vsync
+```
+Our frame is about 57.524 x its second + 760. Interrupt Supermodel itself, not
+`vpad.py`, or it saves no NVRAM. Ours for the same scenes: `--shot F,.. --dump-3d`
+once, then `--from-3d FILE.pic` after each change to the renderer (seconds).

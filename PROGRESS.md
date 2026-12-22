@@ -7,7 +7,10 @@
   game over reached, sound made. 99% of arcade speed on the HD 620.
 - **2026-12-22: the attract mode comes**: a new save's coin counters are cleared
   (`src/backup.h`, TECHNICAL 2); older saves are put right too.
-- **Next**: the picture.
+- **2026-12-22: fades, flashes and the spotlight's fog drawn, the horizon in its
+  place** (core603; TECHNICAL 4): the attract mode matches Supermodel's but for
+  the two open items there.
+- **Next**: the picture's open items (TECHNICAL 4), then scenes of the game itself.
 
 ## The stages (details: the maintainer's plan)
 

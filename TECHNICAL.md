@@ -17,13 +17,9 @@ core's (`core/docs/TECHNICAL.md`).
   for a "cabinet network error", two for a wait on a word the sound interrupt
   changes, which it says sometimes sticks. Ours needs none so far:
   the first is answered (2), the sound wait has not stuck (3).
-- core603's `mame_romsets.py` does not list `eca` in its `BOARDS` yet:
-  `tools/romsets.json` was made with this line lent to it (add it to the core
-  with the next core change):
-  `"eca": {"step": "2.1", "cpu_mhz": 166, "security": "315-5881", "music": None, "rombank2": False}`
-- **Spotlight on fog** (0x20 bits 8-10): the core does not draw it;
-  Supermodel does, for this game only (Cab603's TECHNICAL, `grep -n "only for
-  ECA"`). Likely needed here.
+- core603's `mame_romsets.py` lists `eca` in its `BOARDS` (since 2026-12-22).
+- **Spotlight on fog, scroll fog, a horizon off the middle**: this game uses all
+  three; the core draws them since 2026-12-22 (4).
 
 ## 2. The first boot (2026-12-22)
 
@@ -65,8 +61,9 @@ them itself, but not the coin counters.
 - Ours: when 0x1E140 is 0xFF, 0x1E120 to the end is set to 0 before the game
   runs. That also puts right saves made before this. Credits left at power off
   are kept (2 stayed 2).
-- MAME shows the same fault and starts from the same 0xFF; its own BACKUP DATA
-  CLEAR was not tried.
+- MAME shows the same fault and starts from the same 0xFF. With 0x1E120 on set
+  to 0 in its `backup` file (each 8 bytes stored reversed) its attract mode comes
+  too. Supermodel starts from zeros and has no such fault.
 - One coin starts the select by itself, with no Start press.
 - TEST menu: it opens on EXIT; SERVICE moves down (7 presses: GAME ASSIGNMENTS,
   8: COIN ASSIGNMENTS, 11: BOOKKEEPING), TEST chooses. Coin setting 27 (0x1E0127
@@ -77,3 +74,29 @@ them itself, but not the coin counters.
 The SCSPs play (mean -24.6 dB, peak -8.0 dB over 73 s; not listened to). The
 wait MAME changes (0xD239C: a queue of 32 for the sound board, emptied by the
 sound interrupt) did not stick in runs with sound of 4200 and 4800 frames.
+
+## 4. The picture (2026-12-22)
+
+### The attract mode against MAME and Supermodel
+Ours (`--gpu`), MAME 0.289 (a picture every 375 frames) and Supermodel (one a
+second, 116-172 s) side by side. Our frame is about 57.524 x Supermodel's
+second + 760. MAME drops tiles of the title and scrambles textures here, so
+Supermodel is the reference for this game's effects.
+- **Fixed in the core** (its TECHNICAL 5 "Scroll fog", "Off-centre frustums, up
+  and down"): the title's fade out of white (frames 545-664), the EMERGENCY
+  lettering (~7835), the logo's green background (~9216), the two faces' blue
+  and red (~9561), the fogged street (~8526); the ambulance and lamps in the
+  dark (~8583-8813) and the skyline (~9504) at their right height.
+- **The ambulance drawn many times over** (~7860-7910) is the game's own wipe:
+  Supermodel draws the same row of copies.
+- **Open**: white boxes round the condition texts (8066, 8123: "Pale face");
+  Supermodel shows the letters alone.
+- **Open**: ~9950 to past 9988, a run of still pictures, a new one every few
+  frames: the top two thirds of each in wrong colours, the bottom right. Guess: the
+  tiles or palette of the next picture shown before the other. Supermodel's shots
+  missed that moment (~160-161 s).
+
+### Into a game, for the tools
+One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
+~2800 (`RACE` in `core603.conf`). The recompiler is exact over 3600 frames of it
+(`jit_exact.sh 3600`).
