@@ -41,3 +41,14 @@ once, then `--from-3d FILE.pic` after each change to the renderer (seconds).
   -- ./supermodel ROMs/eca.zip -no-sound -no-dsb -true-hz -no-vsync
 ```
 Shots at least 58 frames apart. Ours is ~10 frames ahead in the scenes, ~35 driving.
+
+**A drive in Supermodel, along our line** (corrects itself; pairs by place). Our lines
+and presses: `ref/lines/` (`case1.line`, `.press`; not in git; made with
+`--find-drive`, then `--press "$(cat ..)" --record-line`). ~165 s, real time: build
+nothing meanwhile. Keep a copy of `NVRAM/eca.nv` and put it back.
+```
+cd ref/supermodel && python3 ../../tools/dev/sm_drive.py ../lines/case1.line ../../out/smd.log --fps 57.524 \
+  --press "700:coin,1000-1010:gas" --shots $(seq -s, 3000 60 9000) --end 9030 --shot-dir ../../out/smd \
+  -- ./supermodel ROMs/eca.zip -no-sound -no-dsb -true-hz -no-vsync
+cd ../.. && tools/dev/sm_pairs.sh out/smd.log out/smd ref/lines/case1.press out/pairs
+```

@@ -18,7 +18,10 @@
   ambient occlusion, HDR, the Quality setting; bloom now off by default.
 - **2026-12-22: the first case against Supermodel** (to frame 4560): the car's far
   windows no longer murky through the near ones (core603; TECHNICAL 4).
-- **Next**: the rest of the first case and the other cases against Supermodel;
+- **2026-12-22: the whole first case**: found and driven by the headless tool
+  itself (`--find-drive`, `--drive`), and in Supermodel along the same line. Two
+  faults fixed: shaded walls and bridges were black, the lost patient's fade blue.
+- **Next**: the arrival and the second case against Supermodel, then the others;
   live shadows after.
 
 ## The stages (details: the maintainer's plan)

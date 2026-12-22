@@ -20,3 +20,8 @@ address,name,what,how found
 0x9A8A0,picture_chars_load,copies a still picture's characters from ROM into character RAM (inner loop),write log; fn.py
 0x9AAB4,picture_palette_load,copies a palette from ROM (inner loop),write log; fn.py
 0xD0D04,tile_map_load,copies a tile map from ROM adding a base (inner loop),write log; fn.py
+0x2AC120,health,the health shown x 58.9; one less each frame; set from elsewhere (writing it does not last),RAM against the screen
+0x2AC194,car_place,"the ambulance's x, y, z: floats, 0.1 m",RAM against the screen
+0x2AC1E0,car_speed,float; x 21.7 = km/h,RAM against the screen
+0x2AC1FC,car_forward,"unit vector x, y, z: where the car points",RAM against the screen
+0x3B44C8,to_hospital,metres left as shown (32-bit),RAM against the screen

@@ -151,6 +151,37 @@ Supermodel is the reference for this game's effects.
 - **Not faults**: the arrows by the road (~4260 on) pulse yellow to red, the
   turn sign blinks: a single pair of pictures can show either.
 
+### The whole first case against Supermodel (2026-12-22)
+- Supermodel driven along our line (below), pictures paired by **place**, not by
+  time: 1374 m to 131 m of the way, every ~35 m, in two drives. Buildings, light,
+  signs and colours alike; traffic, walkers and the patient's state differ.
+- **Fixed in the core** (its TECHNICAL 5 "The translator map's colours"): walls,
+  pillars and the railway bridge in shade were black (4967, 5026, 5778).
+- **Fixed in the core** ("The tile layers' colour offsets"): the screen at the
+  patient's loss goes red, then red to black; ours faded in blue (7780-7834 with
+  the gas alone).
+- Game Over's map and the rankings look alike (not compared to the pixel).
+- **Not seen in Supermodel yet**: the arrival, the score and the second case. Its
+  traffic does not repeat ours: hit at ~1040 m and ~228 m in every drive, and the
+  patient is lost at 117-205 m. Writing the health counter `0x2AC120` does not
+  help: the game sets it again from another place (not found).
+- Small, open: far left of 5026 a car park's fence is dotted in ours, even in
+  Supermodel's.
+
+### A drive found and driven (`src/drive.h`, 2026-12-22)
+- `--find-drive` forks the running board every 40 frames, tries up to 15 wheel and
+  pedal positions 100 frames ahead (three copies at once; score: metres left,
+  damage, speed) and keeps the best: the first case with no damage, arrival at
+  7602, health 16.6, 5229 points. ~2.5 minutes; the same presses each time.
+- `--record-line` writes the car's place, heading, speed and wheel each frame;
+  `--drive` follows it: the recorded wheel + 200 x heading error (radians) + 0.5 x
+  sideways error (0.1 m). Started 25 frames late: arrival at 7671, at most 3.0 m
+  off. Stronger corrections swing the wheel and lose speed (tried: 300-1200).
+- The same in Supermodel: `tools/dev/sm_drive.py`, 0.1-0.3 m off until a crash.
+  Presses alone, with no correction, part at the second bend (~1905 m).
+- The car's addresses: `tools/dev/program_map.csv`. Found from RAM at nine frames
+  against the numbers on the screen.
+
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
 ~2800 (`RACE` in `core603.conf`). The recompiler is exact over 3600 frames of it

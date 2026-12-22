@@ -45,9 +45,11 @@ Local paths and folders off limits: @CLAUDE.local.md
 | `src/backup.h` | a new save's coin counters cleared (TECHNICAL 2) |
 | `src/cabinet.h` | the cabinet board's answers at power on (TECHNICAL 2) |
 | `src/timing.h` | the tile chip's slow writes and the Real3D's ping-pong bit, on (TECHNICAL 4) |
+| `src/drive.h` | the headless tool's driver: `--find-drive`, `--record-line`, `--drive` (TECHNICAL 4) |
 | `src/main.cpp`, `src/headless_main.cpp` | the window `build/siren603`, the headless tool `build/siren603_headless` |
 | `tools/romsets.json` | MAME's ROM table for `eca` (facts: chip names, CRCs, sizes) |
 | `tools/dev/program_map.csv` | the program's addresses and our notes (no code bytes) |
+| `tools/dev/sm_drive.py`, `sm_pairs.sh` | a line driven in Supermodel; its pictures beside ours |
 | `.claude/rules/`, `.claude/skills/` | area notes; skills `study-routine`, `mame-reference`, `check-exact`, `token-check` |
 | `PROGRESS.md`, `TECHNICAL.md` | features, status, decisions; findings |
 | `local/`, `CLAUDE.local.md` | the maintainer's notes: `HANDOVER.md`, `plans/` (not in git) |

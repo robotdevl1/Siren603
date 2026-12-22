@@ -10,6 +10,7 @@
 #include "core/video/wide_layout.h"
 #include "backup.h"
 #include "cabinet.h"
+#include "drive.h"
 #include "timing.h"
 
 namespace siren {
@@ -41,11 +42,16 @@ struct Wide : m3::WideLayout {
 };
 
 struct Headless : app::HeadlessGame {
+    Driver driver;   // --drive and the like (tests)
+    std::string usage() const override { return Driver::usage(); }
+    bool arg(const std::string& a, const std::function<std::string()>& next) override { return driver.arg(a, next); }
+    bool before_power(m3::Model3&) override { return driver.ready(); }
     ui::LogoBoard logo_board() override { return {}; }
     void inputs(m3::Model3& b) override {
         if (b.frame == 0) backup_counters_ready(b);   // (the headless tool has no eeprom_in)
         cabinet_connect(b);
         board_timing(b);
+        driver.inputs(b);
     }
 };
 
