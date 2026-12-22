@@ -10,7 +10,10 @@
 - **2026-12-22: fades, flashes and the spotlight's fog drawn, the horizon in its
   place** (core603; TECHNICAL 4): the attract mode matches Supermodel's but for
   the two open items there.
-- **Next**: the picture's open items (TECHNICAL 4), then scenes of the game itself.
+- **2026-12-22: the still pictures in right colours, no more dropped frames in the
+  attract mode**: the tile chip's slow writes and the Real3D's ping-pong bit
+  (core603, set in `src/timing.h`; TECHNICAL 4).
+- **Next**: the picture's open item (white boxes round the condition texts; TECHNICAL 4), then scenes of the game itself.
 
 ## The stages (details: the maintainer's plan)
 

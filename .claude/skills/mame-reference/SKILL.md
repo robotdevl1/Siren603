@@ -29,6 +29,7 @@ copy in `ref/supermodel/`, its attract mode in real time, no inputs, from there:
 (sleep 185; pkill -INT -x supermodel) & python3 ../../core/tools/dev/vpad.py --shots $(seq -s, 116 1 172) \
   --shot-dir ../../out/sm1 -- ./supermodel ROMs/eca.zip -no-sound -no-dsb -true-hz -no-vsync
 ```
-Our frame is about 57.524 x its second + 760. Interrupt Supermodel itself, not
+Its second against our frame: 160.85 s is just before our still pictures (~8940);
+57.524 frames a second from there, roughly (the old "+ 760" was before `src/timing.h`). Interrupt Supermodel itself, not
 `vpad.py`, or it saves no NVRAM. Ours for the same scenes: `--shot F,.. --dump-3d`
 once, then `--from-3d FILE.pic` after each change to the renderer (seconds).

@@ -10,6 +10,7 @@
 #include "core/video/wide_layout.h"
 #include "backup.h"
 #include "cabinet.h"
+#include "timing.h"
 
 namespace siren {
 
@@ -44,6 +45,7 @@ struct Headless : app::HeadlessGame {
     void inputs(m3::Model3& b) override {
         if (b.frame == 0) backup_counters_ready(b);   // (the headless tool has no eeprom_in)
         cabinet_connect(b);
+        board_timing(b);
     }
 };
 
@@ -92,7 +94,10 @@ public:
     bool hold(m3::Model3&) override { return false; }
     bool booted(m3::Model3&) override { return true; }
     bool fast(m3::Model3&) override { return false; }
-    void inputs(m3::Model3& b) override { cabinet_connect(b); }
+    void inputs(m3::Model3& b) override {
+        cabinet_connect(b);
+        board_timing(b);
+    }
     void after_frame(m3::Model3&) override {}
     void scene(m3::Model3&, m3::Scene&) override {}
     std::string slow_status(m3::Model3&) override { return ""; }

@@ -13,3 +13,10 @@ address,name,what,how found
 0x2CB60,attract_step,attract mode: watches for enough credits (0xCD128); sets game_mode 6 when done,fn.py
 0xCD128,credits_enough,1 if the credits in the backup RAM (offset 0x1E141) pay for a game,fn.py
 0x1E0127,coin_setting,the coin/credit setting; 0x1B handled apart (guess: free play),M3_RAM_WATCH; fn.py
+0xB5538,wait_vblank,main loop: waits for DEC not negative then for the vblank counter 0x1E003B,fn.py; M3_RAM_WATCH
+0xCD8C0,vblank_irq,the vblank interrupt: DEC from 0x1E0034; reads the Real3D status; runs the game's handler,fn.py
+0xCDA30,real3d_status_read,reads the Real3D's status registers 0-32 (nine),fn.py
+0xCDABC,measure_pingpong,power on: the time from the vblank to the ping-pong bit's change into 0x1E0034,fn.py; M3_RAM_WATCH
+0x9A8A0,picture_chars_load,copies a still picture's characters from ROM into character RAM (inner loop),write log; fn.py
+0x9AAB4,picture_palette_load,copies a palette from ROM (inner loop),write log; fn.py
+0xD0D04,tile_map_load,copies a tile map from ROM adding a base (inner loop),write log; fn.py

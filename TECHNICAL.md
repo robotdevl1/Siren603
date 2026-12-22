@@ -91,10 +91,36 @@ Supermodel is the reference for this game's effects.
   Supermodel draws the same row of copies.
 - **Open**: white boxes round the condition texts (8066, 8123: "Pale face");
   Supermodel shows the letters alone.
-- **Open**: ~9950 to past 9988, a run of still pictures, a new one every few
-  frames: the top two thirds of each in wrong colours, the bottom right. Guess: the
-  tiles or palette of the next picture shown before the other. Supermodel's shots
-  missed that moment (~160-161 s).
+- The frame numbers above are from before the board's timing below; the same
+  scenes now come up to ~1400 frames sooner late in the attract mode.
+
+### The still pictures, and the board's timing (`src/timing.h`, 2026-12-22)
+- **What was wrong**: in the run of still pictures before the logo (then ~9943
+  on, now ~8950-9160) every change showed a frame in wrong colours. The game has
+  two picture buffers in character RAM (0x68000, 0x9C000). It loads the next
+  picture into the one on the screen (loop at 0x9A8A0, from the program ROM,
+  ~47,000 words, starting at line 405), and the palette (0x9AAB4) and the map
+  (0xD0D04) that show the other buffer come a frame later. Our writes were
+  free, so the load was over by line 10 of the next frame: a whole frame spoilt.
+- **The tile chip is slow** (core TECHNICAL 5 "The tile generator's slow
+  writes"): at its speed the load takes about two frames and the map changes
+  before the picture on the screen is harmed. `tile_wait` set.
+- **That alone halved the speed of the play demo.** The main loop (0xB5538) goes
+  on only while the decrementer, set in the vblank interrupt from 0x1E0034, is
+  not yet negative. That value is measured at power on (0xCDABC): the time from
+  the vblank to the change of the Real3D's ping-pong bit. Our status register
+  inverted at every read, so it came out as noise (~11 lines, about what
+  the nine status reads of the interrupt, 50 us each, happened to use up).
+- **The bit made as on the board** (`real3d_pingpong`; core TECHNICAL 5 "The
+  Real3D's ping-pong bit"): the game now measures 277 lines (239 + 40 - 1 = 278
+  expected). New 3D in 10,004 of 10,100 attract frames, against 9,050 of 9,981
+  before: the attract mode had been dropping frames all along.
+- Checked: 111 frames in a row of the still pictures, none in wrong colours.
+  At two changes (9060, 9089) one frame has the new picture above and the old
+  one below, both in right colours: the map is rewritten across the frame's
+  end. **Open**: whether the board tears there too (a guess: yes).
+- Supermodel's own still pictures were not caught (its clock runs differently;
+  shots at 159.8 and 160.85 s come before them).
 
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
