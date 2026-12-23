@@ -455,6 +455,15 @@ Supermodel is the reference for this game's effects.
   shader itself (a guess: the driver compiles it for fewer pixels at once). One for the core: a
   pipeline without `SHADOW` for viewports and polygons that take none.
 
+### A part of the live shadow missing (2026-12-23)
+- The maintainer, on the README's picture of the arrival (frame 7752): a bite out of the ambulance's live shadow. Only what the eye sees of a vehicle cast:
+  from low behind, no roof. Fixed in the core (`SceneExtras::keep_hidden`, its TECHNICAL 5k "The sides the eye does not see"); `src/shadows.h` asks for it at Live.
+- Measured there and at 3990 and 5881: the ambulance's own shape slid along the sun against the game's shadow model: their edges within 0.4 m of each other, along
+  and across. The live one still looks a little narrower: the game's is a plain slab, the ambulance's roof is rounded.
+- Checked: Car shadows at Arcade, those three frames the same to the byte; 13 pictures of scenes and two cases before and after, the saves the same.
+  An in-between picture of smooth motion (3650) has the whole shadow; the window at 1280x720 on the laptop, 98.4% of arcade speed over 3700 frames. The core's bump (ab80b2e)
+  brings Reel603's shadow work too: a shader without shadows for what can take none, meant for the cost noted above (not measured here again).
+
 ### Cars in the air (2026-12-23)
 - The maintainer: cars flying over the bridge towards you have solid, full-size shadows on the road. Found at the second case's
   opened bridge (frame ~4040 when the case is started at once): police cars leap it, up to 3.7 m over the ramp.

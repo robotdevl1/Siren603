@@ -79,6 +79,7 @@ public:
     int level = 0;   // 1 live, 2 live, high (0: not used)
 
     void begin(uint32_t) const override { nodes_.clear(); have_world_ = false; }
+    bool keep_hidden() const override { return level > 0; }   // whole vehicles cast, not only the sides the eye sees
 
     Car at_car_node(const CarNode& cn, m3::SceneDraw& d) const override {
         if (!cn.placed) return Car::Walk;
@@ -114,6 +115,7 @@ public:
                 m3::SceneInstance& in = s.instances[i];
                 if (!world_view(s, in.viewport)) continue;
                 for (uint32_t k = in.first_opaque; k < in.first_opaque + in.opaque_count; k++) widen(c, s.opaque[k].pos);
+                for (uint32_t k = in.first_hidden; k < in.first_hidden + in.hidden_count; k++) widen(c, s.hidden[k].pos);
                 s.mark_caster(in);
             }
         };
