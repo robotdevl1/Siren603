@@ -46,6 +46,7 @@ Local paths and folders off limits: @CLAUDE.local.md
 | `src/cabinet.h` | the cabinet board's answers at power on (TECHNICAL 2) |
 | `src/timing.h` | the tile chip's slow writes, the Real3D's ping-pong bit, light past white, shrunk normals and graded contour, on (TECHNICAL 4) |
 | `src/shadows.h` | live shadows in place of the game's own; `--live-shadows 1\|2` (TECHNICAL 4) |
+| `src/sound_places.h` | the sirens' and directions' places in the sample ROM: the Siren slider, the directions louder (TECHNICAL 3) |
 | `src/look.*`, `src/menu_font.cpp`, `src/menu_band.cpp` | the menus' logo, title picture and colours; letters; heart monitor band (TECHNICAL 5) |
 | `src/menu_sound.*` | the menus' tune and effects, on a second sound board (TECHNICAL 3) |
 | `src/drive.h` | the headless tool's driver: `--find-drive`, `--record-line`, `--drive`, `--hold-health` (TECHNICAL 4) |

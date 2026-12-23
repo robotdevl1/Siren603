@@ -7,7 +7,8 @@ address,name,what,how found
 0x2456C,cabinet_loop_test,power on: sends 0xF0-0xFF and wants each back,fn.py; M3_IO_LOG
 0xCDBE8,read_inputs,reads the ports; inverted to 0x1E0090 (1E0091 = port D); start address not exact,fn.py
 0xD239C,sound_queue_put,puts a 3-byte message (the low bytes of r3) in the queue to the sound board; waits while it holds 32; A0 10 nn: tune nn (TECHNICAL 3),fn.py
-0x1F036C,game_mode,1 after the power-on check (guess: the mode),fn.py
+0x1F036C,game_mode,"1 after the power-on check, 5 the attract mode, 6 a game",fn.py; RAM every 100 frames
+0x1F01E0,game_scene,"what is shown: 0x0B driving (the attract mode's too), 6 a case's scenes, 0x0D the score, 2 the choice of ambulance, 0x16 the ending",RAM every 100 frames
 0x1F0370,check_step,the power-on check's step,fn.py
 0x1F037C,check_timer,the power-on check's frame counter,fn.py
 0x2CB60,attract_step,attract mode: watches for enough credits (0xCD128); sets game_mode 6 when done,fn.py

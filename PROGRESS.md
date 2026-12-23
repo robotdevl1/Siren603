@@ -48,6 +48,9 @@
   across them, its beat moving. TECHNICAL 5.
 - **2026-12-23: sound, first part**: how the program asks for its 22 tunes, the level against MAME, long runs, the menus'
   tune and sounds (TECHNICAL 3). Open: the sounds of play against MAME or Supermodel; a Music setting that works in the game.
+- **2026-12-23: the maintainer's first try on the SER8** (fine at the highest settings), and what it asked for: a Siren slider, the
+  directions 1.7 times as loud (TECHNICAL 3), a pad's Start opening the pause menu at once at the wheel (TECHNICAL 2),
+  cars in the air with pale shadows of their own shape (TECHNICAL 4 "Cars in the air").
 - **Next**: stage 4, controls and settings.
 
 ## The stages (details: the maintainer's plan)

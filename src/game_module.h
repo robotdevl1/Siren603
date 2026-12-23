@@ -15,6 +15,7 @@
 #include "look.h"
 #include "menu_sound.h"
 #include "shadows.h"
+#include "sound_places.h"
 #include "timing.h"
 #include <algorithm>
 #include <atomic>
@@ -81,6 +82,12 @@ inline void live_shadows(m3::Scene& s, int level) {
     x->level = level;
 }
 
+// at the wheel in a game (TECHNICAL 2 "At the wheel"): not the scenes, the score or the attract mode
+inline bool driving(const m3::Model3& b) {
+    auto word = [&](uint32_t a) { return uint32_t(b.ram[a]) << 24 | uint32_t(b.ram[a + 1]) << 16 | uint32_t(b.ram[a + 2]) << 8 | b.ram[a + 3]; };
+    return word(0x1f036c) == 6 && word(0x1f01e0) == 0xb;   // game_mode, game_scene
+}
+
 // plain widescreen
 struct Wide : m3::WideLayout {
     bool frame(const m3::Scene&, int) override { return false; }
@@ -118,6 +125,8 @@ public:
         t.name = "Siren603"; t.version = "0.0";
         t.tagline = "Emergency Call Ambulance"; t.caption = "for your own ROMs";
         t.music_help = "The menus' tune. In the game, tunes and effects come from one board: Effects.";
+        t.effects_help = "The game's sound: tunes, voices, crashes, traffic.";
+        t.engine_label = "Siren"; t.engine_help = "The sirens alone, against the other effects."; t.engine_half = false;
         t.program = "siren603"; t.headless = "siren603_headless"; t.app_id = "org.siren603";
         return t;
     }
@@ -139,7 +148,7 @@ public:
     void prepare(app::Shell& s) override { sh_ = &s; s.fe.did = [this](ui::FrontEnd::Did d) { menu_sound_.did(d); }; s.prep.logo_board = siren::logo_board(); s.prep.title = [](const std::string&) { return std::string("Emergency Call Ambulance"); }; }   // the menus' logo, font and title picture (look.h)
     std::vector<std::string> prepare_tags() override { return {}; }
     void prep_looked() override {}
-    void attach(m3::Model3&) override {}
+    void attach(m3::Model3& b) override { b.hooks = std::make_shared<SoundPlaces>(); }
     void save_moved(const std::string&) override {}
     void board_ready() override { menu_sound_.start(sh_->data_root + "/eca"); }
     void stop() override { menu_sound_.stop(); }
@@ -158,7 +167,7 @@ public:
         cabinet_connect(b);
         board_timing(b);
     }
-    void after_frame(m3::Model3&) override {}
+    void after_frame(m3::Model3& b) override { driving_ = driving(b); }
     void scene(m3::Model3&, m3::Scene& s) override { live_shadows(s, shadows_); }
     std::string slow_status(m3::Model3&) override { return ""; }
     void numbers(m3::Model3&, app::GameNumbers&) override {}
@@ -189,13 +198,14 @@ public:
     void game_chosen() override {}
     void game_changed() override {}
     void quit_to_menu() override {}
-    bool pad_racing() override { return false; }
+    bool pad_racing() override { return driving_; }   // a pad's Start: the pause menu at once
     bool pad_selecting() override { return false; }
 
 private:
     Lines lines_;
     Rows rows_{lines_};
     std::atomic<int> shadows_{0};
+    std::atomic<bool> driving_{false};   // set by the game thread, read by the main one
     Headless headless_;
     app::Shell* sh_ = nullptr;
     MenuSound menu_sound_;

@@ -23,7 +23,7 @@ class Shadows : public m3::SceneExtras {
     // a placed node of the walk (depth 2) and the models drawn below it
     struct Node { uint32_t top, first, count; bool ambulance, shadow; float own[4][3]; };
     // a vehicle that casts: its box along its own axes, from its place (view space, unit axes)
-    struct Caster { float at[3], axis[3][3], lo[3], hi[3]; };
+    struct Caster { float at[3], axis[3][3], lo[3], hi[3]; float up = 0; };   // up: metres over the ground, where the game says so
 
     mutable std::vector<Node> nodes_;
     mutable bool have_world_ = false;
@@ -59,6 +59,15 @@ class Shadows : public m3::SceneExtras {
         for (uint32_t i = k; i < k + 6; i++) widen(q, s.alpha[i].pos);
         const float w = q.hi[0] - q.lo[0], h = q.hi[1] - q.lo[1], l = q.hi[2] - q.lo[2];
         return h < 0.5f && w > 14 && w < 60 && l > 40 && l < 130;
+    }
+    // a car that may leave the ground has a second shadow, a placed node of its own: one black
+    // quad, solid and untextured, on the ground right below the car however high it is
+    static bool ground_quad(const m3::Scene& s, const Node& n) {
+        if (n.count != 1) return false;
+        const m3::SceneInstance& in = s.instances[n.first];
+        if (in.opaque_count != 6 || in.alpha_count || !world_view(s, in.viewport)) return false;
+        const m3::SceneVertex& v = s.opaque[in.first_opaque];
+        return !v.tex0 && !(v.color & 0xffffff);
     }
     // out of the picture: polygons of no size
     static void take_out(std::vector<m3::SceneVertex>& v, uint32_t first, uint32_t count) {
@@ -106,11 +115,26 @@ public:
                 s.mark_caster(in);
             }
         };
+        std::vector<const Node*> grounds;
+        for (const Node& n : nodes_)
+            if (ground_quad(s, n)) grounds.push_back(&n);
         const Node* shadow = nullptr;
         for (const Node& n : nodes_) {
             if (n.shadow) shadow = &n;
             Caster c;
-            if (n.shadow || n.ambulance || !n.count || !frame(n, c) || dot(c.at, c.at) > NEAR_BY * NEAR_BY) continue;
+            if (n.shadow || n.ambulance || !n.count || !frame(n, c)) continue;
+            float reach = NEAR_BY;
+            const Node* ground = nullptr;
+            for (const Node* g : grounds)
+                if (g != &n && std::fabs(g->own[3][0] - n.own[3][0]) < 1 && std::fabs(g->own[3][2] - n.own[3][2]) < 1 && n.own[3][1] > g->own[3][1]) ground = g;
+            if (ground) {   // (up to 0.4 m between the two on the road)
+                c.up = std::max(0.0f, (n.own[3][1] - ground->own[3][1]) / UNIT - 0.4f);
+                if (c.up > 0) {   // in the air: its shadow comes in with the distance's fade, not at once
+                    reach = RANGE;
+                    take_out(s.opaque, s.instances[ground->first].first_opaque, 6);
+                }
+            }
+            if (dot(c.at, c.at) > reach * reach) continue;
             bool found = false;
             for (uint32_t i = n.first; i < n.first + n.count; i++) {
                 m3::SceneInstance& in = s.instances[i];
@@ -119,6 +143,7 @@ public:
                     if (patch(s, k, c)) { take_out(s.alpha, k, 6); found = true; sun_vp = in.viewport; }
             }
             if (!found) continue;
+            if (ground) take_out(s.opaque, s.instances[ground->first].first_opaque, 6);
             cast(n, c);
             if (c.lo[0] < c.hi[0]) casters.push_back(c);
         }
@@ -155,7 +180,7 @@ public:
         s.shadow.contact = CONTACT;
         s.shadow.range = RANGE;
         s.shadow.unit = UNIT;
-        std::sort(casters.begin(), casters.end(), [](const Caster& a, const Caster& b) { return dot(a.at, a.at) < dot(b.at, b.at); });
+        std::sort(casters.begin(), casters.end(), [](const Caster& a, const Caster& b) { return (a.up > 0) != (b.up > 0) ? a.up > 0 : dot(a.at, a.at) < dot(b.at, b.at); });   // those in the air first: only the first ten count
         s.shadow.feet.clear();
         for (const Caster& c : casters) {   // the middle of its box, on the ground
             m3::SceneShadow::Foot f;
@@ -166,6 +191,7 @@ public:
             direction(c.axis[2], f.along);
             f.half[0] = (c.hi[0] - c.lo[0]) / 2;
             f.half[1] = (c.hi[2] - c.lo[2]) / 2;
+            f.pale = 1 - 1 / (1 + 0.6f * c.up);   // 1 m up: 0.63 of its shadow left, 4 m: 0.29
             s.shadow.feet.push_back(f);
         }
         s.shadow.on = true;

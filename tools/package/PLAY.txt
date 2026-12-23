@@ -13,8 +13,9 @@ Run ./siren603.sh (fullscreen at first; the menu's Settings change it) or
 Steam and other front ends (the first time, the ROMs screen comes first).
 It opens on the menu while the arcade board boots behind it; PLAY shows
 the board: insert a coin with 5, press 1 to start. Esc (or holding the
-pad's Start) opens the pause menu.
+pad's Start; while driving, just pressing it) opens the pause menu.
 Settings > Display > Car shadows: the arcade's, or live ones.
+Settings > Sound > Siren: the sirens alone.
 
 Controls (the defaults; change them in the menu's Controls, or in
 save/settings.ini, which lists every one)
@@ -24,7 +25,7 @@ save/settings.ini, which lists every one)
   Shift up / down     A / Z                RB / LB
   Change view         V                    Y
   Start / coin        1 / 5                Start (tap) / Back
-  Pause menu          Esc                  Start (hold)
+  Pause menu          Esc                  Start (hold; driving: press)
   Test / service      F2 / F3
   Widescreen on/off: F9      Fullscreen: F11       Picture: F12
 

@@ -69,6 +69,14 @@ them itself, but not the coin counters.
   8: COIN ASSIGNMENTS, 11: BOOKKEEPING), TEST chooses. Coin setting 27 (0x1E0127
   = 0x1B) is handled apart, wanting Start (guess: free play).
 
+### At the wheel (`driving`, `src/game_module.h`, 2026-12-23)
+- `0x1F01E0` is what the game is showing: 0x0B while driving in all four cases (from the white flash before READY
+  to the hospital), 6 a case's scenes, 0x0D the score, 2 the ambulance chosen, 0x16 the ending. The attract mode
+  has 0x0B too, so `game_mode` (`0x1F036C`) must be 6 (a game; the attract mode is 5). Found from 128 KB of RAM every 100
+  frames of the whole game: the one word that is the same in every drive and nowhere else (but the video registers).
+- Used for the pad's Start: at the wheel a press opens the pause menu at once; in the scenes a tap is
+  still the cabinet's START (it winds them forward), held it is the pause menu. Seen in the window, both.
+
 ## 3. Sound
 
 ### First look (2026-12-22)
@@ -95,6 +103,25 @@ frames of attract mode in one go, and 9600 of each of the four cases (2026-12-23
 - Effects are other groups (15-31): 24 04 at the coin; 31 00 and 21 04 when the
   gas chooses at the start screen; 1D 0C a short tick. `A8 70 vv` comes nearly
   every frame of a drive (guess: the engine or the siren following the car).
+
+### The siren and the directions (`src/sound_places.h`, 2026-12-23)
+- The maintainer, on the SER8: a slider for the siren alone; the voices that give directions too quiet.
+- **How found**: every message the four cases send (203 of them), each played alone (`M3_SOUND_ALONE` with
+  `M3_VOICE_LOG=0.1`): its sample's place in the ROM. The words by a speech recogniser, and the game's own captions agree.
+- **Sirens** (group 14; the number after stops the one before): `00` the ambulance's wail and `02` its yelp, a
+  sample for each side, ROM 0x190BC8-0x1D30C8, one of them always on in a drive; `04` 0x50B746-0x52998E and
+  `06` 0x692556-0x6B37B2 rise and fall as sirens do too (guess: other vehicles').
+- **Directions**: group 25 ("Turn right here!", "We're almost there!", "It's over if you crash again!"),
+  0x48C610-0x4BEC30 and 0xA43AF8-0xA5A6C6; group 2A 00 / 01 "Next, turn right / left", 0x837F40-0x83D8FA.
+  Others: 30 the patient's report, a sentence each, 1C in all; 26 the boy; 28 medical words; 29 the radio in the scenes; 2C READY and arrival; 2E people met.
+- **The sample table** (sound program, from 0xCB00): 12 bytes, length (bit 31: looped), start (looped: the
+  loop's), end; 0x10 in the end's top byte is the ROM's upper half. A looped sample begins at its end less its length.
+- **Loudness** over the four drives, per voice: the directions 1464 (rms), the report 2254, the siren 1313 on each of two
+  channels without a pause. So the directions are played 1.7 times as loud (`DIRECTIONS_GAIN`), level with the report.
+- Settings, Sound: **Siren**, the core's Engine slider under another name; it starts where Effects is. All
+  group 14's sirens are on it.
+- **Checked** by numbers, not by ear: case 1 to frame 5000 the same to the byte until the first direction (3266), then only
+  louder there; peak 13641 of 32767. Siren at 0: the sirens gone, the directions kept.
 
 ### The level against MAME (2026-12-23)
 MAME's attract mode (75 s, `-wavwrite`) and ours, aligned by spectrum: at five
@@ -391,6 +418,18 @@ Supermodel is the reference for this game's effects.
   `sun_shadow` at its first line, it is the same, and the map is 0.15 ms (0.7 at high). So it is the larger
   shader itself (a guess: the driver compiles it for fewer pixels at once). One for the core: a
   pipeline without `SHADOW` for viewports and polygons that take none.
+
+### Cars in the air (2026-12-23)
+- The maintainer: cars flying over the bridge towards you have solid, full-size shadows on the road. Found at the second case's
+  opened bridge (frame ~4040 when the case is started at once): police cars leap it, up to 3.7 m over the ramp.
+- **A second shadow**: besides the see-through quad at its foot, such a car has a placed node of its own with one quad of
+  1.9 x 4.9 m, black, solid, untextured (flags `0A001000`), laid on the ground right below it however high it is; on the road the car hides
+  it. Live shadows did not know it, so it stayed in both settings.
+- **With live shadows** it is taken out, and the two heights give how high the car is (0.4 m apart: on the road): its own shape is cast, and paler
+  the higher, 1 / (1 + 0.6 x metres): 0.63 left at 1 m, 0.31 at 3.7 m (`SceneShadow::Foot::pale`, core TECHNICAL 5k). It casts
+  to 125 m, not 90, so its shadow fades in. The paleness is by eye: the sun's own soft edge at 4 m is only a few cm.
+- **Car shadows at Arcade** keeps the game's black quad, as the arcade drew it.
+- Checked: pictures 4040-4070 before and after; six pictures of case 1 with live shadows and nine with the arcade's the same to the byte.
 
 ### Smooth motion's faults (2026-12-23)
 - The maintainer, on the laptop: the ambulance's shadow moves about in the outside view; the boy's head moves about in
