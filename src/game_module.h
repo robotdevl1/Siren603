@@ -8,7 +8,6 @@
 #include "core/ui/logo.h"
 #include "core/ui/prepare.h"
 #include "core/ui/settings.h"
-#include "core/video/wide_layout.h"
 #include "arcade_settings.h"
 #include "backup.h"
 #include "cabinet.h"
@@ -19,6 +18,7 @@
 #include "shadows.h"
 #include "sound_places.h"
 #include "timing.h"
+#include "wide.h"
 #include <algorithm>
 #include <atomic>
 #include <cstdlib>
@@ -120,9 +120,10 @@ private:
     int coins_ = 1;   // the coin setting before free play
 };
 
-// the scene's additions for this level of Car shadows (0: none, the game's walk as it is)
+// the scene's additions: the flat quads' full width (wide.h), and live shadows at this level of Car shadows (0: the game's)
 inline void live_shadows(m3::Scene& s, int level) {
-    if (!level) { s.extras.reset(); return; }
+    static const auto plain = std::make_shared<FullWidth>();
+    if (!level) { s.extras = plain; return; }
     auto* x = dynamic_cast<Shadows*>(s.extras.get());
     if (!x) { auto made = std::make_shared<Shadows>(); x = made.get(); s.extras = made; }
     x->level = level;
@@ -133,13 +134,6 @@ inline bool driving(const m3::Model3& b) {
     auto word = [&](uint32_t a) { return uint32_t(b.ram[a]) << 24 | uint32_t(b.ram[a + 1]) << 16 | uint32_t(b.ram[a + 2]) << 8 | b.ram[a + 3]; };
     return word(0x1f036c) == 6 && word(0x1f01e0) == 0xb;   // game_mode, game_scene
 }
-
-// plain widescreen
-struct Wide : m3::WideLayout {
-    bool frame(const m3::Scene&, int) override { return false; }
-    void layers(const m3::Scene&, uint32_t*, uint32_t*, int, const uint8_t*) override {}
-    void viewport_shifts(const m3::Scene&, float, std::vector<float>&) override {}
-};
 
 struct Headless : app::HeadlessGame {
     Driver driver;   // --drive and the like (tests)

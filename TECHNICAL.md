@@ -476,6 +476,29 @@ One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
 ~2800 (`RACE` in `core603.conf`). The recompiler is exact over 3600 frames of it
 (`jit_exact.sh 3600`).
 
+### The wide picture (`src/wide.h`, 2026-12-23)
+
+- **At the wheel each piece of the HUD has a viewport of its own** (from saved frames, `--dump-3d` and
+  `--from-3d`): the patient priority 2, 333,16 145x121; the monitor priority 3, 156,16 160x48; the dial priority 3,
+  373,238 130x160. Frames, figures and words are the 2D layer's, always in the same places. So fixed boxes are moved,
+  not found pieces (Cab603's way): x 0-148 to the left side (health, the list of damage under it, the way to the
+  hospital), x 326-496 above 146 and x 400-496 below 284 to the right (the patient, the gear and speed), with the
+  patient's and the dial's viewports. The monitor, the spoken lines and the turn signs stay in the middle.
+- **The dial's viewport is the sign of driving.** The attract mode's lesson has health, monitor and patient but no dial;
+  it stays as it was, for its balloons point at the HUD and lie over the patient's frame (moved, it would have a hole).
+- **The scenes' bars, the white flash and the fades are flat quads**, untextured, square to the eye, exactly from x 0 to
+  496 at depth 1 in a whole-screen viewport; unused ones are kept behind the eye (depth -99950). `FullWidth::built`
+  makes them three times as wide (enough for 32:9); at 4:3 what is added falls outside the picture. Live shadows' extras
+  build on it.
+- **The news line's text** goes round every 512 pixels with old letters past the arcade's edge: it stays cut to the
+  496 columns, over a bar of the whole width. The select's title band (black, a white line under it) goes on to the side:
+  a row whose first 24 pixels are one solid colour.
+- **Checked**: 44 frames of case 1 and the attract mode at 496x384, and 6 with live shadows, the same to the byte as before,
+  the menus' title picture too; wide, a picture every 10 frames of case 1 and of 9000 frames of attract mode, searched for
+  upright seams at the old edges (six found, all scenery), and 65 frames of cases 2 to 4; 21:9 and 32:9; the window at 960x540.
+- **Open, small**: things the game made only as wide as its own picture end inside a wide one: the clouds in the fourth
+  case's plane scene (22850), the attract mode's two faces (8700, the sides black).
+
 ## 5. The menus in the game's look (`src/look.*`, `src/menu_font.cpp`, 2026-12-23)
 
 Made on the player's machine by the core's logo run (its TECHNICAL 2h-2m2), from

@@ -54,7 +54,9 @@
 - **2026-12-23: controls and settings** (stage 4): the game's own controls (lever up / down or a 4-speed gate, VIEW), force feedback on
   wheels and rumble in crashes from the force the game sends its cabinet, and Game options with its own settings and free play
   (TECHNICAL 2). Open: the force by hand on a real wheel; what it sends the cabinet's other parts.
-- **Next**: stage 5, widescreen with the HUD placed for it.
+- **2026-12-23: widescreen** (stage 5): at the wheel the HUD stands at the sides, the monitor and the turn signs in the middle; the scenes'
+  bars, flashes and fades reach across the picture (TECHNICAL 4 "The wide picture").
+- **Next**: stage 6, the packages.
 
 ## The stages (details: the maintainer's plan)
 
@@ -63,7 +65,7 @@
 3. **Sound**: the SCSPs (this game has no music board).
 4. **Controls and settings**: wheel, pedals, VIEW, shift; the game's own
    settings; the menus' look.
-5. **Widescreen** with the HUD placed for it.
+5. **Widescreen** with the HUD placed for it: done.
 6. **Packages**: Linux, Windows, Android; the first release.
 
 ## Decisions

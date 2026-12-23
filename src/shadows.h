@@ -6,13 +6,14 @@
 #pragma once
 #include "core/video/scene.h"
 #include "core/video/scene_extras.h"
+#include "wide.h"
 #include <algorithm>
 #include <cmath>
 #include <vector>
 
 namespace siren {
 
-class Shadows : public m3::SceneExtras {
+class Shadows : public FullWidth {
     static constexpr float UNIT = 10;             // units in a metre
     static constexpr float NEAR_BY = 90 * UNIT;   // vehicles further off keep the game's shadow
     static constexpr float RANGE = 125 * UNIT;    // the core fades shadows from three quarters of this: whole up to NEAR_BY
@@ -103,6 +104,7 @@ public:
     }
 
     void built(m3::Scene& s) const override {
+        FullWidth::built(s);
         s.shadow.level = level;
         if (!level || !have_world_) return;
         std::vector<Caster> casters;
