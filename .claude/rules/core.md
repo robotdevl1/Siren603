@@ -9,7 +9,7 @@ paths:
   sound, ui). Nothing of this game goes in `core/src/`: use a hook
   (`app::GameModule`, `BoardHooks`, `SceneExtras`, `WideLayout`,
   `ui::GameLines` / `GameRows`, `ui::ProgramText`). Examples:
-  `../Cab603/src/games/cab_module.*`, `../SegaBassNative/src/reel/`.
+  `../Cab603/src/games/cab_module.*`, `../Reel603/src/reel/`.
 - A core change: made in `../core603` (`cmake -B build -DCORE_DIR=../core603`),
   checked with Cab603's tests and `tools/dev/regress.sh`, committed there,
   then the submodule here bumped. Another session may be working there:

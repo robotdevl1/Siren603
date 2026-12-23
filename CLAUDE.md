@@ -27,7 +27,7 @@ Local paths and folders off limits: @CLAUDE.local.md
   Supermodel (GPL-3) read and run, never copied or translated. Other people's
   Model 3 ports or recompilations are not used at all (code, tools, docs,
   layouts, names, or running their builds). `../Cab603` and
-  `../SegaBassNative` (Reel603) are ours: use their code and docs freely.
+  `../Reel603` are ours: use their code and docs freely.
 - The core names no game: what is only this game's goes in `src/`, through the
   hooks. A core change is committed in core603 first (checked against Cab603:
   its tests and `tools/dev/regress.sh`), then the submodule bumped.

@@ -24,6 +24,13 @@
 - **2026-12-23: the arrival, the score and the second case** found, driven and
   compared with Supermodel (128 pairs). One fault: light capped at white, so the
   patient's skin was too dark; fixed.
+- **From Reel603 (2026-12-23)**: its folder is `../Reel603` now (was `../SegaBassNative`).
+  **core603 has two lines to merge**: `../core603`'s `main` (this project's 0e9d9e8, 9ba1c94,
+  4206481, not pushed) and GitHub's; its `main` 6848e15 (pushed 2026-12-23) draws
+  a cut-out card's solid texels before any glass's depth ("solid texels under glass",
+  its TECHNICAL 5: b46f9cc had taken the trees' reflections off Get Bass's lake), and a game
+  may ask for bloom by default (`GameModule::bloom_by_default`; off unless asked).
+  It touches the car windows' rule (b46f9cc): look at the first case again after the merge.
 - **Next**: the third and fourth cases against Supermodel;
   live shadows after.
 
