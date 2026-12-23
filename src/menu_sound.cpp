@@ -9,8 +9,8 @@ namespace {
 constexpr int RATE = m3::SoundBoard::SAMPLE_RATE;
 // what the program sends before its first tune (TECHNICAL 3)
 const std::vector<uint8_t> SETUP = {0xa0, 0x12, 0x00, 0xa0, 0x14, 0x01, 0xa0, 0x14, 0x03, 0xa0, 0x11, 0x04, 0xa0, 0x00, 0x02, 0xa0, 0x12, 0x00};
-// group and number of each effect: 1D 0C, 31 00 (the start screen's choice), 21 01
-constexpr uint8_t MESSAGE[3][2] = {{0x1d, 0x0c}, {0x31, 0x00}, {0x21, 0x01}};
+// group and number of each effect: 1D 0C, 21 05 (the maintainer's pick; 31 00 is the voice "automatic"), 21 01
+constexpr uint8_t MESSAGE[3][2] = {{0x1d, 0x0c}, {0x21, 0x05}, {0x21, 0x01}};
 constexpr int EFFECT_PEAK = 7000;   // each is brought to this peak: the tune's is ~12000, its rms ~1800
 }
 

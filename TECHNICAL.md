@@ -166,7 +166,7 @@ play neither). Ours peaks at 13797 of 32767 in 8.7 minutes: nothing clipped.
 ### The menus' tune and sounds (`src/menu_sound.*`, 2026-12-23)
 - A second `SoundBoard` plays tune 09 in the menus, from its start each time, at
   Settings' Music; the pause menu has the effects only.
-- Moving or changing a row is 1D 0C, choosing 31 00, Back 21 01, at Settings'
+- Moving or changing a row is 1D 0C, choosing 21 05 (31 00 at first), Back 21 01, at Settings'
   Effects. In the game's own mix 1D 0C is 16 dB under the tune and would not be
   heard, so each effect is played once at the start (on a thread of its own),
   kept, brought to one peak (7000) and mixed over the tune.
@@ -177,7 +177,7 @@ play neither). Ours peaks at 13797 of 32767 in 8.7 minutes: nothing clipped.
 - Settings' Music moves the menus' tune only: in the game tunes come with Effects.
 - **31 00 is a voice, "automatic"** (the maintainer's ear): the game's word at the transmission choice, so it is wrong for choosing in the menus.
   Groups 15-24, 27, 2B, 2D, 2F and 31, numbers 00-0F, each played alone: 176 different sounds, 95 or so under 1.2 s. 27 offered to
-  the maintainer (2026-12-23); the choice goes in `MESSAGE` (`src/menu_sound.cpp`). 2D, 2F and 27 left out as speech by their loudness and length (a guess).
+  the maintainer, who chose 21 05 (2026-12-23; `MESSAGE` in `src/menu_sound.cpp`; found in `M3_AUDIO_WAV`'s recording where a page opens, 31 00 nowhere). 2D, 2F and 27 left out as speech by their loudness and length (a guess).
 
 ## 4. The picture (2026-12-22)
 
@@ -590,3 +590,10 @@ v dropped. `--version` prints it, the title screen and the menus' foot show it. 
 - **Tried here** (2026-12-23), not on GitHub: the workflow's own steps taken out of the file and run on a fresh clone as at tag v0.1.0. Linux in the
   Ubuntu 24.04 container (tests pass, glibc 2.38), Windows with this machine's MinGW, Android debug-signed: 3.4, 3.2 and 2.8 MB, all three say 0.1.0,
   no game bytes found (the APK unpacked). A tag without notes stops. Not run: the steps that install the tools, the upload and the publishing.
+- **On GitHub** (2026-12-23): the private `robotdevl1/Siren603`; a run by hand built all three (5.7 min). A `v0.*` tag is published as a pre-release.
+
+### The README's pictures (the branch `media`, 2026-12-23)
+- As Cab603's: an orphan branch `media`, never merged into `main`, linked as `https://github.com/robotdevl1/Siren603/raw/media/<file>`; captures go nowhere else.
+- Made with `siren603_headless --press "$(cat ref/lines/case4.press),2900:view1" --hold-health 16390,25160 --no-bloom --wide --gpu 1280x720 --live-shadows 1`:
+  view1 at 2900 is the view from behind, and the drive still arrives in all four cases. Every third frame: hero 5630-5990, crash 1440-1700, arrival 7570-7830,
+  case 2 10710-10980, case 3 20100-20400, case 4 27500-27790. The GIFs by ffmpeg, 96 colours and no dither (with it over twice the size).

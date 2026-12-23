@@ -34,7 +34,8 @@ Local paths and folders off limits: @CLAUDE.local.md
 - Commits as `robotdevl1 <360178232+robotdevl1@users.noreply.github.com>`
   (set in this repository's git config; the machine's global one is **not** it).
   Never anything naming the maintainer. MIT, holder "robotdevl1".
-- **No GitHub repository yet**: making one or pushing is the maintainer's call.
+- GitHub: `robotdevl1/Siren603`, **private** for now; making it public, pushing and tags are the maintainer's
+  call. The README's pictures: the orphan branch `media` only (TECHNICAL 6).
 
 ## Layout
 

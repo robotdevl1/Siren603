@@ -160,6 +160,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # v0.*: early releases, marked so on GitHub ("Pre-release")
+          case "$GITHUB_REF_NAME" in v0.*) PRE=--prerelease ;; *) PRE= ;; esac
           gh release create "$GITHUB_REF_NAME" dist/Siren603-linux-x64.tar.gz dist/Siren603-windows-x64.zip dist/Siren603-android-arm64.apk \
             --repo "$GITHUB_REPOSITORY" --title "Siren603 $GITHUB_REF_NAME" \
-            --notes-file "release-notes/$GITHUB_REF_NAME.md" --generate-notes   # ours first, GitHub's list of changes after
+            --notes-file "release-notes/$GITHUB_REF_NAME.md" --generate-notes $PRE   # ours first, GitHub's list of changes after
