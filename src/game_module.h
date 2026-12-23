@@ -6,11 +6,13 @@
 #include "core/app/headless.h"
 #include "core/ui/frontend.h"
 #include "core/ui/logo.h"
+#include "core/ui/prepare.h"
 #include "core/ui/settings.h"
 #include "core/video/wide_layout.h"
 #include "backup.h"
 #include "cabinet.h"
 #include "drive.h"
+#include "look.h"
 #include "shadows.h"
 #include "timing.h"
 #include <algorithm>
@@ -95,7 +97,7 @@ struct Headless : app::HeadlessGame {
     }
     void scene(m3::Model3&, m3::Scene& s) override { live_shadows(s, shadows); }
     bool before_power(m3::Model3&) override { return driver.ready(); }
-    ui::LogoBoard logo_board() override { return {}; }
+    ui::LogoBoard logo_board() override { return siren::logo_board(); }
     void from_3d(m3::Model3& b, m3::Scene& s) override { board_timing(b); live_shadows(s, shadows); }
     void inputs(m3::Model3& b) override {
         if (b.frame == 0) backup_counters_ready(b);   // (the headless tool has no eeprom_in)
@@ -118,7 +120,7 @@ public:
         return t;
     }
     std::vector<app::GameSet> sets() const override { return {{"eca", "Emergency Call Ambulance"}}; }
-    std::vector<std::string> prepare_sets() const override { return {}; }
+    std::vector<std::string> prepare_sets() const override { return {"eca"}; }
     std::string romsets() const override;   // tools/romsets.json, built in (game_module.cpp)
     std::string window_title(const std::string&) const override { return "Siren603"; }
     std::string roms_title(const std::string&) const override { return "Siren603"; }
@@ -127,12 +129,12 @@ public:
     app::HeadlessGame* headless() override { return &headless_; }
 
     // ---- set-up
-    void register_looks() override {}
+    void register_looks() override { siren::register_looks(); }
     ui::GameLines* lines() override { return &lines_; }
     ui::GameRows* rows() override { return &rows_; }
     std::unique_ptr<m3::WideLayout> wide_layout() override { return std::make_unique<Wide>(); }
     void render_flags() override { shadows_ = lines_.car_shadows; }   // read by the scene thread's next walk
-    void prepare(app::Shell&) override {}
+    void prepare(app::Shell& s) override { s.prep.logo_board = siren::logo_board(); s.prep.title = [](const std::string&) { return std::string("Emergency Call Ambulance"); }; }   // the menus' logo, font and title picture (look.h)
     std::vector<std::string> prepare_tags() override { return {}; }
     void prep_looked() override {}
     void attach(m3::Model3&) override {}

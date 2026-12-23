@@ -366,3 +366,39 @@ Supermodel is the reference for this game's effects.
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
 ~2800 (`RACE` in `core603.conf`). The recompiler is exact over 3600 frames of it
 (`jit_exact.sh 3600`).
+
+## 5. The menus in the game's look (`src/look.*`, `src/menu_font.cpp`, 2026-12-23)
+
+Made on the player's machine by the core's logo run (its TECHNICAL 2h-2m2), from
+power on with a blank EEPROM and backup RAM; ~18 s on the HD 620 laptop.
+`siren603_headless --arcade-pieces DIR --gpu 1280x720` and `--logo FILE` make them without a window.
+
+### The logo: the title screen's layer 2
+- The title stands still from frame ~680 to ~1140; taken at 900. The logo is alone
+  on tile layer 2 (8-bit tiles) over flat white; SEGA and the year are on layer 1,
+  the credits on 0. Cut: the white joined to the screen's edge taken off, the
+  largest piece kept (the TM left out), a white outline 2 pixels wide.
+- The layer's colour offset (+0x10, section 4 "The condition texts, and the logo's
+  colours") is added, so its green is the screen's 205938.
+
+### The letters: the BEST OFFICERS list
+- The list (frames ~4690-6060) is on tile layer 2, its title on layer 3. A letter is 5 x 3
+  tiles (40 x 24 pixels), a name's at map columns 46, 51 and 56, a row every 4 tiles.
+  Its tile numbers: 0x7C0 + 16 n, n = 0-25 A-Z, 26-35 the digits, before
+  them -11 '.', -16 '/', -17 '-'. Equal tiles within a letter are stored once, so
+  a letter needs its map as well as its tiles. Other codes show other tiles (NOV).
+- The names in backup RAM: 50 entries of 16 bytes, entry i's at 0xB0 + 16 i: the second
+  letter, the first, two bytes, 0, the third, in ASCII ('_' shows as '-'). The
+  game makes the table new at power on when it does not add up, so a changed
+  save file is undone; written while it runs (we do at frame 1000) it shows.
+- Ours: the last 13 entries hold all 39 characters; each is put together from the
+  map and tiles once its tiles read the same in two frames. All done at 4867.
+- The other lettering seen: an 8x8 ASCII font at tiles 0x00-0x7F (the check at power
+  on), whole words (INSERT COIN(S), the months), the how to play texts.
+- Small letters are the capitals at 0.78; the signs the game lacks are ours, in its
+  colours. `font_narrow` 0.76 for rows and hints. Open, small: two names in
+  Controls are still cut (WHEEL TURN FOR FULL LOCK, FORCE FEEDBACK STRENGTH).
+
+### The title picture: frame 2700
+The ambulance on two wheels by the lake, in the attract's drive. The patient's
+window is a viewport of its own, priority 2 (`title_hud`); its frame is a tile layer, never in this picture.
