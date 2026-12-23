@@ -1,0 +1,48 @@
+Siren603: a native Linux port of the arcade game Emergency Call Ambulance,
+built from your own ROMs. Not affiliated with or endorsed by SEGA.
+Work in progress.
+
+Your ROMs: put your zip (MAME's eca.zip) in roms/ in this folder, or give
+it on the program's ROMs screen (Choose zips..., or drop it on the window).
+The first time, the program makes what it needs from it in data/ (a few
+seconds).
+
+Run ./siren603.sh (fullscreen at first; the menu's Settings change it) or
+./siren603.sh --size 1280x720 (a window, this time only).
+./siren603.sh --game eca --no-menu: straight into the game, Esc quits: for
+Steam and other front ends (the first time, the ROMs screen comes first).
+It opens on the menu while the arcade board boots behind it; PLAY shows
+the board: insert a coin with 5, press 1 to start. Esc (or holding the
+pad's Start) opens the pause menu.
+Settings > Display > Car shadows: the arcade's, or live ones.
+
+Controls (the defaults; change them in the menu's Controls, or in
+save/settings.ini, which lists every one)
+                      Keys                 Pad
+  Steer               Left / Right         left stick
+  Accelerate / brake  Up / Down            RT / LT
+  Shift up / down     A / Z                RB / LB
+  Change view         V                    Y
+  Start / coin        1 / 5                Start (tap) / Back
+  Pause menu          Esc                  Start (hold)
+  Test / service      F2 / F3
+  Widescreen on/off: F9      Fullscreen: F11       Picture: F12
+
+Wheels: the Controls screen takes a wheel's axes, pedals and buttons as
+you move them; ./siren603 --controllers lists what is connected.
+
+The game's PowerPC code is translated to native code while it runs; the
+list of what was translated is kept in cache/ so the next start compiles
+it at once. The first seconds after a start can be slower.
+
+Saves (the cabinet's EEPROM and backup RAM: records, test-menu settings)
+are kept in save/.
+
+Needs a Vulkan 1.3 driver (Mesa or the GPU maker's) and glibc 2.39+.
+./siren603-log.sh starts the game the same way and writes how long its
+pictures take to logs/ (from Steam's Gaming mode too: add that file to Steam).
+
+The menu's text is set in Outfit (SIL Open Font License, OFL-Outfit.txt).
+This program holds no part of any game. Once it has made data/ and
+cache/ from your ROMs, this folder holds data made from them: share the
+program (the tar.gz as it came), never this folder.

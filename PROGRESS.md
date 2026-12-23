@@ -39,6 +39,8 @@
 - **2026-12-23: live shadows** (`src/shadows.h`; core603 78edc15, `SceneShadow::unit`): the ambulance and
   the traffic cast their own shapes in place of the game's shadows. Display's Car shadows, the arcade's by
   default; TECHNICAL 4 "Live shadows".
+- **2026-12-23: a Linux package**, `tools/build_ubuntu24.sh`: `dist/Siren603.tar.gz`, for the SER8 (no game data in it;
+  `--with-data` for the maintainer's own machines). Tried unpacked in a fresh folder on the laptop; not on the SER8 yet.
 - **Next**: stage 3, sound.
 
 ## The stages (details: the maintainer's plan)
