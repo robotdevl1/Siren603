@@ -251,6 +251,44 @@ Supermodel is the reference for this game's effects.
   tex0 0xE912C, at most 14/15 opaque), a node's fade by distance (all 1 there),
   microtextures (none in the scene). Earlier pairs were made with bloom on.
 
+### The fourth case driven, and the ending (2026-12-23)
+- Driving begins at 25160, full health 6120. With `--look-ahead 160` and the
+  patient held (`--hold-health 16390,25160`: a start frame for each case, each
+  hold ending at its arrival) the search arrives at 31562. Last case 8188
+  points, total 21937. Then the plane's scenes, "3 months later" (~33150), the
+  ceremony, the thanks (~36200), Game Over (~36750), name entry (37500-39650, no
+  name given) and the ranking: the whole game runs to its end.
+- **Against Supermodel** (281 pairs, from the fourth case's scenes to the
+  ranking): alike by eye but for the two faults below. The scenes are ~1-2 s apart
+  before the drive, about one after it. Game Over's picture differs: two of the
+  game's own; what chooses it is not known.
+- Its shots were at 26000 + 60n, 20 frames off the log's places; ours were
+  worked out between two of them. `--shots` must be multiples of 60, and
+  `sm_pairs.sh` now says so when no picture fits.
+
+### Open: the road under the car missing (2026-12-23)
+- Our frames 27601-27665 (a bridge, 2261-2232 m): black where Supermodel's has
+  the asphalt, at the same place on the line. The same all along 21781-21830 (the
+  third case's gatepost, open before; Supermodel's car did not stop there).
+- **Not the drawing**: with a print at each of the walker's ways out (nodes
+  hidden, unknown links, shared first vertices, polygons discarded, texture
+  sizes) none was taken in either scene; without culling only the slab's grey
+  underside comes at 27637, nothing at 21809. The first LOD entries are
+  good. So the road is not in the display list: the game leaves it out.
+- **Guess, not tested**: what the game reads differs. Known gap: the Real3D's
+  line-of-sight results (status 20-32) read all ones here, and Supermodel makes them.
+
+### Open: the group photo and the name's letters brighter than Supermodel's (2026-12-23)
+- The photo (35541 on, and in name entry) and the big letters: Supermodel's are
+  0.35-0.37 of our brightness. Their node's matrix shrinks them to 0.05
+  (0.025 in the ending). Our core makes each normal unit length again; MAME uses it as the
+  matrix leaves it, and Supermodel divides it only by a scale given in node word
+  1 (when its bit 0 is set). With the sun's part x 0.05 the light is (0.5 +
+  0.05 x 0.98) / 1.477 = 0.37 of ours: agrees.
+- Both references are dark here, but no picture of the real cabinet was
+  compared. A change is the core's (`model_polys`, the `len` of a normal), as a
+  setting of the game's, like `light_past_white`.
+
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
 ~2800 (`RACE` in `core603.conf`). The recompiler is exact over 3600 frames of it

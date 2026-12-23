@@ -57,5 +57,7 @@ shots and `--end` to 15630, pairs with `case2.press` (it holds both cases' press
 Three cases to the fourth's start (~480 s: in the background, alone): add
 `,../lines/case3.line@16390,../lines/case3.line@25500` (the last only so that the
 scenes after the arrival are logged), `--end 27430`; `sm_pairs.sh .. case3.press OUT
---hold-health 16390`. Our own pictures for comparing: `--no-bloom` (on by default in
+--hold-health 16390`. All four cases to the ranking (~750 s): lines 2 and 3 as above, then
+`,../lines/case4.line@25160,../lines/case4.line@90000`, `--end 43030`; `case4.press OUT
+--hold-health 16390,25160`. `--shots` must be multiples of 60 (the log's frames). Our own pictures for comparing: `--no-bloom` (on by default in
 the headless tool; `sm_pairs.sh` passes it).

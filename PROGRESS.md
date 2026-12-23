@@ -34,7 +34,11 @@
   its TECHNICAL 5: b46f9cc had taken the trees' reflections off Get Bass's lake), and a game
   may ask for bloom by default (`GameModule::bloom_by_default`; off unless asked).
   It touches the car windows' rule (b46f9cc): look at the first case again after the merge.
-- **Next**: the fourth case against Supermodel;
+- **2026-12-23: the fourth case and the ending**, to the ranking: the whole game
+  plays through (the patient held alive for the tools). 281 pairs against
+  Supermodel, two faults open (TECHNICAL 4): the road under the car missing at two places,
+  and the group photo and name entry's letters brighter than in Supermodel and MAME's way.
+- **Next**: the missing road (the line-of-sight registers first);
   live shadows after.
 
 ## The stages (details: the maintainer's plan)

@@ -7,10 +7,10 @@
 //   --drive FILE         drives along such a line, putting itself right
 //   --look-ahead N       frames --find-drive tries a position for (default 100; more: fewer hard brakings, slower)
 //   --drive-from N       the frame any of them begins (default 2790, the first case)
-//   --hold-health N      from frame N the patient is never let below a fifth, as
-//                        sm_drive.py's: to compare pictures. Presses found with
-//                        it are played back with it, and the same N. Ends 3 m
-//                        from the hospital
+//   --hold-health N[,N..]  from frame N the patient is never let below a fifth,
+//                        as sm_drive.py's: to compare pictures. Presses found
+//                        with it are played back with it, and the same N. Ends
+//                        3 m from the hospital, until the next N (a case each)
 // The car's addresses: tools/dev/program_map.csv. Our code (MIT).
 #pragma once
 #include "core/board/model3.h"
@@ -48,7 +48,7 @@ class Driver {
     static void put(m3::Model3& b, uint32_t a, uint32_t v) { for (int i = 0; i < 4; i++) b.ram[a + uint32_t(i)] = uint8_t(v >> (24 - 8 * i)); }
     void hold(m3::Model3& b) {
         const int health = word(b, HEALTH), full = word(b, FULL_HEALTH);
-        if (b.frame > hold_ + 200 && to_hospital(b) <= 3) { hold_ = ~0ull; return; }   // for good: the score counts the health down
+        if (b.frame > holds_.front() + 200 && to_hospital(b) <= 3) { holds_.erase(holds_.begin()); return; }   // till the next: the score counts the health down
         if (health <= 0 || health * 5 >= full) return;
         const float c = float(full) / 4;
         uint32_t v; memcpy(&v, &c, 4);
@@ -64,7 +64,7 @@ class Driver {
     size_t at_ = 0;
     float worst_ = 0;
     bool done_ = false;
-    uint64_t hold_ = ~0ull;   // the frame --hold-health begins
+    std::vector<uint64_t> holds_;   // the frames --hold-health begins, those not yet ended
     Try now_{0x80, 0x80, 0xff, 0};
     // in a forked copy
     bool copy_ = false;
@@ -152,14 +152,17 @@ class Driver {
 
 public:
     static const char* usage() {
-        return "            [--find-drive FILE | --record-line FILE | --drive FILE] [--drive-from N] [--look-ahead N] [--hold-health N]  (tests: a way to the hospital found, as --press's;\n"
+        return "            [--find-drive FILE | --record-line FILE | --drive FILE] [--drive-from N] [--look-ahead N] [--hold-health N[,N..]]  (tests: a way to the hospital found, as --press's;\n"
                "             the car's line recorded; a recorded line driven, from frame N, default 2790;\n             frames each try of the search runs, default 100)\n";
     }
     bool arg(const std::string& a, const std::function<std::string()>& next) {
         if (a == "--find-drive") find_ = next();
         else if (a == "--record-line") record_ = next();
         else if (a == "--drive") drive_ = next();
-        else if (a == "--hold-health") hold_ = strtoull(next().c_str(), nullptr, 10);
+        else if (a == "--hold-health") {
+            const std::string v = next();
+            for (size_t i = 0; i < v.size(); i = std::min(v.find(',', i), v.size() - 1) + 1) holds_.push_back(strtoull(v.c_str() + i, nullptr, 10));
+        }
         else if (a == "--drive-from") from_ = strtoull(next().c_str(), nullptr, 10);
         else if (a == "--look-ahead") ahead_ = std::clamp(atoi(next().c_str()), 60, 300);
         else return false;
@@ -178,7 +181,7 @@ public:
         return !line_.empty();
     }
     void inputs(m3::Model3& b) {
-        if (b.frame >= hold_) hold(b);
+        if (!holds_.empty() && b.frame >= holds_.front()) hold(b);
         if (done_ || b.frame < from_ || (!out_ && line_.empty())) return;
         if (copy_) { in_copy(b); return; }
         const int left = int(to_hospital(b)), health = word(b, HEALTH);
