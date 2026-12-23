@@ -556,3 +556,12 @@ logo. A bright spot draws it in 4 s; what it drew fades by its colour, not its a
 the interpreter, the recompiler and its kept code, the same to the byte as Linux's. From a fresh folder with only the zip:
 the ROMs taken, letters, title picture and logo made, the menu and the first case drawn. Not tried on a real Windows PC.
 - win_check's `window` part shows the attract mode, not a game: its RACE has a coin and no Start, and the window has free play.
+
+### The Android app (`src/android/`)
+The core's template (`core/android/`) with our part: id `org.siren603`, an empty `SirenActivity`, the name, and an icon of our own drawing
+(a heart monitor's trace). `core/tools/build_android.sh --app` built it with no change to our code or the core's (2 min on the laptop
+the first time): `build-android-app/siren603.apk`, 2.9 MB, debug-signed. `check_sharing.py` finds no game bytes in it.
+- On the maintainer's Pixel 3 (Android 12+, SDK 31 at least): installs, starts and makes `roms/ data/ save/ cache/`. The phone was locked, and the app
+  then waits for a surface before it takes the ROMs (the core's TECHNICAL 17), so **the import, a picture, speed and sound are not seen yet**.
+- Test: `adb push roms/eca.zip /sdcard/Android/data/org.siren603/files/roms/` (after a first start, which makes the folder), then
+  `adb shell am start -n org.siren603/.SirenActivity`; `log.txt` is in `files/`.

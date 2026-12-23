@@ -58,7 +58,9 @@
   bars, flashes and fades reach across the picture (TECHNICAL 4 "The wide picture").
 - **2026-12-23: a Windows package** (`core/tools/build_windows.sh --package`: `dist/Siren603-win64.zip`): the same as Linux's to the byte
   under Wine (TECHNICAL 6); not on a real Windows PC yet. PLAY.txt for both as the game is today; free play from the very first start.
-- **Next**: stage 6 goes on: Android, then the first release.
+- **2026-12-23: an Android app** (`src/android/`, `core/tools/build_android.sh --app`): builds, installs and starts on a Pixel 3 (TECHNICAL 6);
+  the game itself not seen on it yet (the phone was locked).
+- **Next**: stage 6 goes on: the app tried on the phone, then the first release.
 
 ## The stages (details: the maintainer's plan)
 
