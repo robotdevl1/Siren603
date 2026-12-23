@@ -62,7 +62,7 @@
   by a scripted run (TECHNICAL 6). Open: a pad in the hand, the sound by ear, the later cases.
 - **2026-12-23: the CRT look and Settings in sections**, as Cab603 has them (core603 a8cae01, its two lines merged; the core's
   TECHNICAL 5p). All in the core; our Car shadows row now stands under Light and shadow.
-- **2026-12-23: the first release, v0.1.0**, an early one (pre-release) in the private repository: README with clips, `release-notes/`, the release
+- **2026-12-23: the first release, v0.1.0**, an early one (pre-release) (the repository public the same day): README with clips, `release-notes/`, the release
   workflow (TECHNICAL 6). The menus' Accept is a sound now, not the voice "automatic" (TECHNICAL 3).
 - **Next**: what the first players find; making the repository public is the maintainer's call.
 

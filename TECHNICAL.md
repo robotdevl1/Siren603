@@ -599,7 +599,7 @@ v dropped. `--version` prints it, the title screen and the menus' foot show it. 
 - **Tried here** (2026-12-23), not on GitHub: the workflow's own steps taken out of the file and run on a fresh clone as at tag v0.1.0. Linux in the
   Ubuntu 24.04 container (tests pass, glibc 2.38), Windows with this machine's MinGW, Android debug-signed: 3.4, 3.2 and 2.8 MB, all three say 0.1.0,
   no game bytes found (the APK unpacked). A tag without notes stops. Not run: the steps that install the tools, the upload and the publishing.
-- **On GitHub** (2026-12-23): the private `robotdevl1/Siren603`; a run by hand built all three (5.7 min). A `v0.*` tag is published as a pre-release.
+- **On GitHub** (2026-12-23): `robotdevl1/Siren603`, public since that evening; a run by hand built all three (5.7 min). A `v0.*` tag is published as a pre-release.
 
 ### The README's pictures (the branch `media`, 2026-12-23)
 - As Cab603's: an orphan branch `media`, never merged into `main`, linked as `https://github.com/robotdevl1/Siren603/raw/media/<file>`; captures go nowhere else.
