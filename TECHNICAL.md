@@ -105,6 +105,10 @@ them itself, but not the coin counters.
 - **Coin setting 27 is free play**: "FREE PLAY" on the title, START begins the select.
 - Game options has difficulty, units, gear lever, wheel force, free play (on the first time, as in Cab603) and
   the attract sound; the rest stays in the TEST menu (F2).
+- **A new cabinet** (2026-12-23): its EEPROM is empty until the game writes its own settings, 1.5 s after power on
+  (whole by frame 93, 30 frames' settling included), so the first start still wanted a coin and only the second had free play. Now
+  `new_cabinet` (src/game_module.h) sees them written and starts the board once more with ours in; the menus take them too.
+  Found with the Windows package run from a fresh folder; checked there and in the Linux package: Start alone begins the select.
 
 ## 3. Sound
 
@@ -543,3 +547,12 @@ looked at has road well below that, so the view is drawn at 0.6 and cut (`title_
 ### The band: a heart monitor (`src/menu_band.cpp`)
 The maintainer's idea: a beige bezel, a dark screen with a grid, two beats at the left and a flat line on to the
 logo. A bright spot draws it in 4 s; what it drew fades by its colour, not its alpha, since the pieces overlap.
+
+## 6. The packages (2026-12-23)
+
+### The Windows build under Wine
+`core/tools/build_windows.sh --package` built it with no change to our code (3.5 min on the laptop the first time).
+`core/tools/dev/win_check.sh`, all parts: the five files made from the ROMs, and six pictures to frame 3600 and the EEPROM with
+the interpreter, the recompiler and its kept code, the same to the byte as Linux's. From a fresh folder with only the zip:
+the ROMs taken, letters, title picture and logo made, the menu and the first case drawn. Not tried on a real Windows PC.
+- win_check's `window` part shows the attract mode, not a game: its RACE has a coin and no Start, and the window has free play.

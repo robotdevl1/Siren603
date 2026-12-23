@@ -208,6 +208,8 @@ public:
         if (!arcade_known_ && (arcade_known_ = arcade_get(b.eeprom, arcade_))) arcade_.coin_setting = ArcadeSettings::FREE_PLAY;   // the first time: free play (our default)
         if (arcade_known_) arcade_put(b.eeprom, arcade_);
         if (first && arcade_known_ && !lines_.arcade_known) { lines_.arcade = arcade_; lines_.arcade_known = true; }   // (before the threads)
+        else if (new_cabinet_) arcade_found_ = arcade_known_;   // the main thread takes them (frame_start)
+        new_cabinet_ = false;
     }
     void link_start(m3::Model3&) override {}
     void music(int m) override { menu_sound_.run(*sh_, m); }
@@ -223,6 +225,7 @@ public:
         driving_ = d;
         four_speed_ = b.ram[LEVER_SETTING] == 1;
         wheel_.frame(b, d);
+        new_cabinet(b);
     }
     void scene(m3::Model3&, m3::Scene& s) override { live_shadows(s, shadows_); }
     std::string slow_status(m3::Model3&) override { return ""; }
@@ -244,6 +247,11 @@ public:
     // ---- main thread
     void frame_start(double) override {
         const ui::Settings& st = sh_->settings;
+        if (arcade_found_.exchange(false) && !lines_.arcade_known) {
+            std::lock_guard<std::mutex> l(arcade_mu_);
+            lines_.arcade = arcade_;
+            lines_.arcade_known = true;
+        }
         menu_sound_.levels(float(st.music_volume) / 100.0f * sh_->fe.music_level(), float(st.sfx_volume) / 100.0f);
     }
     bool frame_input(double) override { return true; }
@@ -262,6 +270,22 @@ public:
     bool pad_selecting() override { return false; }
 
 private:
+    // a new cabinet's first power on: once the game has written its own settings
+    // the board starts again with ours in them (free play), so the first start is
+    // as the later ones (TECHNICAL 2 "The game's settings")
+    void new_cabinet(const m3::Model3& b) {
+        {
+            std::lock_guard<std::mutex> l(arcade_mu_);
+            if (arcade_known_) return;
+        }
+        if (!eeprom::valid(b.eeprom)) { settled_ = 0; return; }
+        if (++settled_ < 30) return;   // its second copy written too
+        settled_ = 0;
+        printf("new cabinet: the game's settings written (frame %llu), started again with free play\n", (unsigned long long)b.frame);
+        new_cabinet_ = true;
+        sh_->restart = true;
+    }
+
     Lines lines_;
     Rows rows_{lines_};
     std::atomic<int> shadows_{0};
@@ -272,6 +296,9 @@ private:
     std::mutex arcade_mu_;   // the settings as the board takes them (its thread's, from lines_ when they change)
     ArcadeSettings arcade_;
     bool arcade_known_ = false;
+    int settled_ = 0;             // frames the new settings have stood (game thread)
+    bool new_cabinet_ = false;    // this restart is new_cabinet's (game thread)
+    std::atomic<bool> arcade_found_{false};   // arcade_ is for the menus to take
     Headless headless_;
     app::Shell* sh_ = nullptr;
     MenuSound menu_sound_;

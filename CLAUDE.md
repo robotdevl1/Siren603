@@ -55,7 +55,7 @@ Local paths and folders off limits: @CLAUDE.local.md
 | `src/drive.h` | the headless tool's driver: `--find-drive`, `--record-line`, `--drive`, `--hold-health` (TECHNICAL 4) |
 | `src/main.cpp`, `src/headless_main.cpp` | the window `build/siren603`, the headless tool `build/siren603_headless` |
 | `tools/romsets.json` | MAME's ROM table for `eca` (facts: chip names, CRCs, sizes) |
-| `tools/build_ubuntu24.sh`, `tools/package/` | the Linux package (Ubuntu 24.04 container), its start scripts and PLAY.txt; as Cab603's |
+| `tools/build_ubuntu24.sh`, `tools/package/` | the Linux package (Ubuntu 24.04 container), its start scripts, PLAY.txt and Windows' PLAY-windows.txt; as Cab603's |
 | `tools/dev/program_map.csv` | the program's addresses and our notes (no code bytes) |
 | `tools/dev/sm_drive.py`, `sm_pairs.sh` | a line driven in Supermodel; its pictures beside ours |
 | `.claude/rules/`, `.claude/skills/` | area notes; skills `study-routine`, `mame-reference`, `check-exact`, `token-check` |
@@ -73,6 +73,7 @@ build/siren603_headless --frames 1800 --shot-every 300 --out out/r --save out/s 
 timeout 60 build/siren603 --save out/w --size 960x540
 ctest --test-dir build                      # the core's tests
 tools/build_ubuntu24.sh                     # dist/Siren603.tar.gz for other Linux machines (3 min the first time); --with-data: the ROMs' data in it, never shared
+core/tools/build_windows.sh --package       # dist/Siren603-win64.zip; checked under Wine: core/tools/dev/win_check.sh [import|race|jit|kept|window]
 ```
 
 ## How to work

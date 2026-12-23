@@ -4,8 +4,8 @@ Work in progress.
 
 Your ROMs: put your zip (MAME's eca.zip) in roms/ in this folder, or give
 it on the program's ROMs screen (Choose zips..., or drop it on the window).
-The first time, the program makes what it needs from it in data/ (a few
-seconds).
+The first time, the program makes what it needs from it in data/ (about
+20 seconds on a slow laptop).
 
 Run ./siren603.sh (fullscreen at first; the menu's Settings change it) or
 ./siren603.sh --size 1280x720 (a window, this time only).
