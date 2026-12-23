@@ -22,7 +22,7 @@ address,name,what,how found
 0xD0D04,tile_map_load,copies a tile map from ROM adding a base (inner loop),write log; fn.py
 0x1F0204,total_score,the points shown at the end of a case,RAM against the screen
 0x1F0208,case_number,"0 the first case, 1 the second..",fn.py
-0x1F0210,full_health,the health counter at a case's start: 5760 the first (as read during it) and 4440 the second: 100 shown,RAM against the screen
+0x1F0210,full_health,"the health counter at a case's start: 5760 the first (as read during it), 4440 the second, 4800 the third: 100 shown",RAM against the screen
 0x1F0368,way,"pointer; +0x38 float: the way done (10 m)",fn.py
 0x13127C,way_lengths,"four floats, one a case: 249.9 193.4 228.3 338.4 (10 m)",fn.py
 0x74700,metres_to_hospital,"way_lengths[case] less the way done, not below a floor",fn.py

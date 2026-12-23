@@ -54,3 +54,8 @@ cd ../.. && tools/dev/sm_pairs.sh out/smd.log out/smd ref/lines/case1.press out/
 ```
 Both cases (~275 s): `../lines/case1.line,../lines/case2.line@10150 LOG --hold-health`,
 shots and `--end` to 15630, pairs with `case2.press` (it holds both cases' presses).
+Three cases to the fourth's start (~480 s: in the background, alone): add
+`,../lines/case3.line@16390,../lines/case3.line@25500` (the last only so that the
+scenes after the arrival are logged), `--end 27430`; `sm_pairs.sh .. case3.press OUT
+--hold-health 16390`. Our own pictures for comparing: `--no-bloom` (on by default in
+the headless tool; `sm_pairs.sh` passes it).

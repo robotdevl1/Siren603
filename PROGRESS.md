@@ -24,6 +24,9 @@
 - **2026-12-23: the arrival, the score and the second case** found, driven and
   compared with Supermodel (128 pairs). One fault: light capped at white, so the
   patient's skin was too dark; fixed.
+- **2026-12-23: the third case** driven to its arrival (the patient held alive for the
+  tools: `--hold-health`) and compared with Supermodel up to the fourth's start
+  (200 pairs): no fault in the game's picture. The comparing tool had bloom on; off now.
 - **From Reel603 (2026-12-23)**: its folder is `../Reel603` now (was `../SegaBassNative`).
   **core603 has two lines to merge**: `../core603`'s `main` (this project's 0e9d9e8, 9ba1c94,
   4206481, not pushed) and GitHub's; its `main` 6848e15 (pushed 2026-12-23) draws
@@ -31,7 +34,7 @@
   its TECHNICAL 5: b46f9cc had taken the trees' reflections off Get Bass's lake), and a game
   may ask for bloom by default (`GameModule::bloom_by_default`; off unless asked).
   It touches the car windows' rule (b46f9cc): look at the first case again after the merge.
-- **Next**: the third and fourth cases against Supermodel;
+- **Next**: the fourth case against Supermodel;
   live shadows after.
 
 ## The stages (details: the maintainer's plan)

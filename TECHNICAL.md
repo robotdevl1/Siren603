@@ -220,6 +220,37 @@ Supermodel is the reference for this game's effects.
 - Of the 128 pairs 65 nearer to Supermodel's, 17 farther: the two most (8068,
   8127) are scenes a few frames apart, seen to be alike. Exact over 3600 frames.
 
+### The third case driven (2026-12-23)
+- Driving begins at ~16390 after the second case's line, full health 4800. Our
+  search cannot win it: lost 290 m short (a crash at ~18800 costs ~700 frames).
+  Tried from before the crash: a look-ahead of 100 (lost 522 m short); a crash
+  counted by the health ceiling, which it sets at once while the counter runs
+  down to it two a frame (534 m short: it brakes to a stand); speed valued at
+  1.5 m a km/h, not 0.3 (given up at 1470 m). None kept; the scoring is as it was.
+- So `--hold-health N`: from frame N the patient is never let below a fifth, as
+  `sm_drive.py` does in Supermodel; for comparing pictures only. It ends for good
+  3 m from the hospital: the score counts the health down, and climbed without
+  end while it was held. Presses found with it need it again, with the same N.
+- Arrival (3 m left) at 21708, 5267 points, total 13749; the fourth case's
+  scenes from ~22700, its READY at ~25150. The driver prints metres, health and
+  speed every 200 frames.
+- **Against Supermodel** (two runs, 200 pairs: from the second case's end to
+  the fourth's start): the fire's scenes, the drive, the arrival, the score and
+  the plane's scenes alike by eye; no fault found in the game's picture. The
+  scenes after the arrival are 2-3 s apart (our car was slow at the gate).
+- Open: our frame 21809, 1 m from the hospital with the car against the
+  gatepost, has black for ground; Supermodel's car did not stop there.
+
+### The lamps' light on the road: the tool's bloom (2026-12-23)
+- The yellow pools under the street lamps were burnt out to white in our pictures,
+  even yellow in Supermodel's. It was `siren603_headless`: bloom is **on** by
+  default there (`RenderSettings`), off in the window. Without it the pool's
+  middle at 16973 is 227 232 185 against 233 237 195, the road's mean difference
+  28, not 58. `sm_pairs.sh` now passes `--no-bloom`; do so for any comparison.
+- Ruled out on the way: light past white, the spotlight, stacked cards (one card,
+  tex0 0xE912C, at most 14/15 opaque), a node's fade by distance (all 1 there),
+  microtextures (none in the scene). Earlier pairs were made with bloom on.
+
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
 ~2800 (`RACE` in `core603.conf`). The recompiler is exact over 3600 frames of it
