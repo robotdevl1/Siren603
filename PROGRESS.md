@@ -41,6 +41,8 @@
   default; TECHNICAL 4 "Live shadows".
 - **2026-12-23: a Linux package**, `tools/build_ubuntu24.sh`: `dist/Siren603.tar.gz`, for the SER8 (no game data in it;
   `--with-data` for the maintainer's own machines). Tried unpacked in a fresh folder on the laptop; not on the SER8 yet.
+- **2026-12-23: smooth motion's faults** (the maintainer's laptop test): the ambulance's shadow, the boy's head,
+  the heart's trace and a plane jumped about in the in-between pictures; fixed in the core (4eb7e69). TECHNICAL 4.
 - **Next**: stage 3, sound.
 
 ## The stages (details: the maintainer's plan)

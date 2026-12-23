@@ -351,6 +351,17 @@ Supermodel is the reference for this game's effects.
   shader itself (a guess: the driver compiles it for fewer pixels at once). One for the core: a
   pipeline without `SHADOW` for viewports and polygons that take none.
 
+### Smooth motion's faults (2026-12-23)
+- The maintainer, on the laptop: the ambulance's shadow moves about in the outside view; the boy's head moves about in
+  the car before the first crash. Both only in the window's in-between pictures: our comparisons had
+  smooth motion off. **Look with `M3_SMOOTH_T=0.5` too.**
+- Fixed in the core (4eb7e69, its TECHNICAL 5b, five "Smoothing" notes): the shadow's matrix is flat
+  (node `0x040366`); the head is another model on another node each picture (`0x04855C`, `0x048570`...), as
+  the walkers are; the heart's trace broke into dashes; the plane of the fourth case's opening (23130) jumped; and the
+  core's limits were metres where our unit is 0.1 m (`units_per_metre`, set in `src/timing.h`).
+- Over the whole game 116 in-between pictures: pixels like neither neighbour 1.51% to 0.57%. Open, small: a cloud
+  right before the eye (23131) jumps for one picture.
+
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
 ~2800 (`RACE` in `core603.conf`). The recompiler is exact over 3600 frames of it
