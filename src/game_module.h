@@ -11,28 +11,72 @@
 #include "backup.h"
 #include "cabinet.h"
 #include "drive.h"
+#include "shadows.h"
 #include "timing.h"
+#include <algorithm>
+#include <atomic>
+#include <cstdlib>
+#include <cstring>
+#include <memory>
 
 namespace siren {
 
-// no lines of its own in settings.ini
+// its lines in settings.ini
 struct Lines : ui::GameLines {
-    bool load_line(const char*, const std::string&, int) override { return false; }
-    void save_lines(FILE*) const override {}
+    int car_shadows = 0;   // 0 the arcade's, 1 live, 2 live, high (shadows.h)
+    bool load_line(const char* key, const std::string&, int v) override {
+        if (strcmp(key, "car_shadows")) return false;
+        car_shadows = std::clamp(v, 0, 2);
+        return true;
+    }
+    void save_lines(FILE* f) const override { fprintf(f, "# the vehicles' shadows: 0 the arcade's, 1 live, 2 live, high\ncar_shadows = %d\n", car_shadows); }
 };
 
-// no rows of its own in the menus
+// its rows in the menus: Display's Car shadows
 struct Rows : ui::GameRows {
-    void rows(Slot, const std::string&, const ui::GameList&, std::vector<ui::GameRow>& out) const override { out.clear(); }
+    explicit Rows(Lines& l) : opt(l) {}
+    enum Id { CAR_SHADOWS };
+    static int shadows_at(int quality) { return std::clamp(quality - 2, 0, 2); }   // Lowest to Medium the arcade's, High live, Highest live, high
+    void set_quality(int level) override { opt.car_shadows = shadows_at(level); }
+    bool quality_is(int level) const override { return opt.car_shadows == shadows_at(level); }
+    void keep_quality() override { kept_ = opt.car_shadows; }
+    void restore_quality() override { opt.car_shadows = kept_; }
+    void rows(Slot slot, const std::string&, const ui::GameList&, std::vector<ui::GameRow>& out) const override {
+        out.clear();
+        if (slot != Slot::Display) return;
+        ui::GameRow r;
+        r.label = "Car shadows"; r.kind = ui::GameRow::CHOICE; r.id = CAR_SHADOWS;
+        r.hint = "Arcade: the game's flat patches and hard-edged shadow. Live: every vehicle casts its own shape from the sun. High: finer edges, more GPU work.";
+        out.push_back(r);
+    }
     int rows_key(const std::string&, const ui::GameList&) const override { return 0; }
-    std::string value_text(const std::string&, int, int) const override { return ""; }
+    std::string value_text(const std::string&, int id, int) const override {
+        static const char* const names[3] = {"Arcade", "Live", "Live, high"};
+        return id == CAR_SHADOWS ? names[std::clamp(opt.car_shadows, 0, 2)] : "";
+    }
     bool toggle(const std::string&, int) const override { return false; }
-    ui::Request activate(const std::string&, int, int, int, ui::PageMove&) override { return ui::Request::None; }
+    ui::Request activate(const std::string&, int id, int, int dir, ui::PageMove&) override {
+        if (id != CAR_SHADOWS) return ui::Request::None;
+        opt.car_shadows = (opt.car_shadows + (dir < 0 ? 2 : 1)) % 3;
+        return ui::Request::SettingsChanged;
+    }
     bool free_play(const std::string&) const override { return false; }
     std::vector<ui::GameChoice> choices(const ui::GameList&) const override { return {}; }
     int chosen(const std::string&, const ui::GameList&) const override { return 0; }
     void choose(const ui::GameChoice&) override {}
+
+private:
+    Lines& opt;
+    int kept_ = 0;
 };
+
+// the scene's additions for this level of Car shadows (0: none, the game's walk as it is)
+inline void live_shadows(m3::Scene& s, int level) {
+    if (!level) { s.extras.reset(); return; }
+    auto* x = dynamic_cast<Shadows*>(s.extras.get());
+    if (!x) { auto made = std::make_shared<Shadows>(); x = made.get(); s.extras = made; }
+    x->level = level;
+}
 
 // plain widescreen
 struct Wide : m3::WideLayout {
@@ -43,11 +87,16 @@ struct Wide : m3::WideLayout {
 
 struct Headless : app::HeadlessGame {
     Driver driver;   // --drive and the like (tests)
-    std::string usage() const override { return Driver::usage(); }
-    bool arg(const std::string& a, const std::function<std::string()>& next) override { return driver.arg(a, next); }
+    int shadows = 0;   // --live-shadows
+    std::string usage() const override { return std::string(Driver::usage()) + "            [--live-shadows 1|2]  (every vehicle casts its own shadow; 2: high)\n"; }
+    bool arg(const std::string& a, const std::function<std::string()>& next) override {
+        if (a == "--live-shadows") { shadows = std::clamp(atoi(next().c_str()), 0, 2); return true; }
+        return driver.arg(a, next);
+    }
+    void scene(m3::Model3&, m3::Scene& s) override { live_shadows(s, shadows); }
     bool before_power(m3::Model3&) override { return driver.ready(); }
     ui::LogoBoard logo_board() override { return {}; }
-    void from_3d(m3::Model3& b, m3::Scene&) override { board_timing(b); }
+    void from_3d(m3::Model3& b, m3::Scene& s) override { board_timing(b); live_shadows(s, shadows); }
     void inputs(m3::Model3& b) override {
         if (b.frame == 0) backup_counters_ready(b);   // (the headless tool has no eeprom_in)
         cabinet_connect(b);
@@ -82,7 +131,7 @@ public:
     ui::GameLines* lines() override { return &lines_; }
     ui::GameRows* rows() override { return &rows_; }
     std::unique_ptr<m3::WideLayout> wide_layout() override { return std::make_unique<Wide>(); }
-    void render_flags() override {}
+    void render_flags() override { shadows_ = lines_.car_shadows; }   // read by the scene thread's next walk
     void prepare(app::Shell&) override {}
     std::vector<std::string> prepare_tags() override { return {}; }
     void prep_looked() override {}
@@ -106,7 +155,7 @@ public:
         board_timing(b);
     }
     void after_frame(m3::Model3&) override {}
-    void scene(m3::Model3&, m3::Scene&) override {}
+    void scene(m3::Model3&, m3::Scene& s) override { live_shadows(s, shadows_); }
     std::string slow_status(m3::Model3&) override { return ""; }
     void numbers(m3::Model3&, app::GameNumbers&) override {}
     std::string dump_state(m3::Model3&) override { return ""; }
@@ -138,7 +187,8 @@ public:
 
 private:
     Lines lines_;
-    Rows rows_;
+    Rows rows_{lines_};
+    std::atomic<int> shadows_{0};
     Headless headless_;
 };
 

@@ -36,3 +36,5 @@ address,name,what,how found
 0x3B44C8,to_hospital,"metres left as shown, first case only: in an object on the heap (second case 0x3C8D40); use 0x74700's sum",RAM against the screen
 0x1E0600,real3d_status,"the nine status registers as last read (0, 4 .. 32); 0x1E0614-0x1E0620 the line of sight, not seen used",fn.py; M3_RAM_WATCH
 0xCAE60,sight_distance,1 / the word at 0x1E0620; no caller found,fn.py
+0x04035C,ambulance_shadow,"node of the culling memory (word address, not the program's): the ambulance's shadow, projected on the road along the sun; absent when the ambulance is not drawn from outside",M3_PRINT_TREE; M3_PRINT_MODELS
+0x053A3A,ambulance_body,"node of the culling memory: the ambulance's body, in a viewport of its own; the wheels 0x0402EE, 0x0402F8 are placed beside it",M3_PRINT_TREE

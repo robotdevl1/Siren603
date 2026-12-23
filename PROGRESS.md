@@ -39,7 +39,10 @@
   Supermodel, two faults (TECHNICAL 4): the road under the car missing on the fourth
   case's bridge, fixed (core603 a9e0fe2, `graded_contour`; the third case's gatepost is another matter, open, small);
   the group photo and name entry's letters too bright, fixed (core603 89db23f, `shrunk_normals`).
-- **Next**: live shadows.
+- **2026-12-23: live shadows** (`src/shadows.h`; core603 78edc15, `SceneShadow::unit`): the ambulance and
+  the traffic cast their own shapes in place of the game's shadows. Display's Car shadows, the arcade's by
+  default; TECHNICAL 4 "Live shadows".
+- **Next**: the merge of core603's two lines (above), then stage 3, sound.
 
 ## The stages (details: the maintainer's plan)
 

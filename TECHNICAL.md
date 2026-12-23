@@ -314,6 +314,36 @@ Supermodel is the reference for this game's effects.
   unchanged, 65 nearer, 9 farther (one by much, 35541: Supermodel's is in a white
   flash there). Cases 1-3 not compared again. No picture of a real cabinet was compared.
 
+### Live shadows (`src/shadows.h`, 2026-12-23)
+- **The game's own shadows.** The ambulance's is a model of its own (node `0x04035C`, word
+  address), its up axis sheared onto the road along the sun: undone, it gives the
+  viewport's sun to three places. It is there only when the ambulance is drawn from
+  outside (VIEW, the attract mode, scenes), and not where a wet floor mirrors it (the whole
+  fourth case, the rankings): no live one there either. A traffic car has one flat see-through quad at its foot, in the body's own model or in its
+  group, with one of two textures (words `0x0012012D`, `0x001E00A9`).
+- **A mistake on the way**: the first model of a car's two-entry list (17-21 wide, 2 high,
+  no depth) was taken for its shadow by its few polygons. It is its lamps. Look at
+  a model's size before naming it.
+- **The rule**: what the game puts a shadow under casts its own shape instead, to 90 m; its quad, or the
+  ambulance's model, is made of no size. Further off the game's stay. So no list of
+  vehicles is kept, and what the game leaves unshaded (some buses, walkers, lamp posts) stays so.
+- **The sun** is that of the viewport the game's shadows are in: 45 degrees up in case 1, straight above in
+  case 3, 45 in case 4. How dark: the sun's share of a level road's light, and a fifth more (by
+  day as dark as the game's, by eye).
+- The world's unit is 0.1 m: the core's lengths needed a scale (`SceneShadow::unit`, core TECHNICAL 5k).
+- **Setting**: Display, Car shadows: Arcade (the default), Live, Live, high; Quality's High and Highest
+  turn it on. `car_shadows` in `settings.ini`; `--live-shadows 1|2` in the headless tool, with `--from-3d` too.
+- A paler patch in the ambulance's shadow (10800) is light through the cab's windows: glass casts nothing.
+- **Checked**: off, 47 saved scenes of all four cases the same to the byte; on, looked at beside the game's own in
+  cases 1-4, inside and outside: same place, same direction. 60 pictures in a row (4480-4540): the shadows' area
+  moves by at most 0.5% of the picture from one to the next. In the window: the row, the Quality levels, the attract mode.
+  Cab603's seven races pass; its live shadows the same to the byte. Not seen: smooth motion with them on, by eye; the SER8.
+- **Its cost, open**: at 1920x1080 on the HD 620 5-12 ms of GPU time (24-26 to 35-38 at 3400, 44-51 to 51-56 at
+  27000; runs differ by up to 7). Not the filter nor the cars: with `M3_SHADOW_STRENGTH=0`, where each pixel leaves
+  `sun_shadow` at its first line, it is the same, and the map is 0.15 ms (0.7 at high). So it is the larger
+  shader itself (a guess: the driver compiles it for fewer pixels at once). One for the core: a
+  pipeline without `SHADOW` for viewports and polygons that take none.
+
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
 ~2800 (`RACE` in `core603.conf`). The recompiler is exact over 3600 frames of it
