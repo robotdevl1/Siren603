@@ -259,7 +259,7 @@ Supermodel is the reference for this game's effects.
   ceremony, the thanks (~36200), Game Over (~36750), name entry (37500-39650, no
   name given) and the ranking: the whole game runs to its end.
 - **Against Supermodel** (281 pairs, from the fourth case's scenes to the
-  ranking): alike by eye but for the two faults below. The scenes are ~1-2 s apart
+  ranking): alike by eye but for the two faults below (the second since fixed). The scenes are ~1-2 s apart
   before the drive, about one after it. Game Over's picture differs: two of the
   game's own; what chooses it is not known.
 - Its shots were at 26000 + 60n, 20 frames off the log's places; ours were
@@ -278,16 +278,17 @@ Supermodel is the reference for this game's effects.
 - **Guess, not tested**: what the game reads differs. Known gap: the Real3D's
   line-of-sight results (status 20-32) read all ones here, and Supermodel makes them.
 
-### Open: the group photo and the name's letters brighter than Supermodel's (2026-12-23)
+### The group photo and the name's letters too bright (2026-12-23)
 - The photo (35541 on, and in name entry) and the big letters: Supermodel's are
   0.35-0.37 of our brightness. Their node's matrix shrinks them to 0.05
   (0.025 in the ending). Our core makes each normal unit length again; MAME uses it as the
   matrix leaves it, and Supermodel divides it only by a scale given in node word
   1 (when its bit 0 is set). With the sun's part x 0.05 the light is (0.5 +
   0.05 x 0.98) / 1.477 = 0.37 of ours: agrees.
-- Both references are dark here, but no picture of the real cabinet was
-  compared. A change is the core's (`model_polys`, the `len` of a normal), as a
-  setting of the game's, like `light_past_white`.
+- Now as Supermodel's (the maintainer's decision): `Real3D::shrunk_normals` (core TECHNICAL
+  5 "A shrunk model's light"), set in `src/timing.h`. Of the 281 pairs 206 are
+  unchanged, 65 nearer, 9 farther (one by much, 35541: Supermodel's is in a white
+  flash there). Cases 1-3 not compared again. No picture of a real cabinet was compared.
 
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from

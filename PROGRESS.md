@@ -29,15 +29,15 @@
   (200 pairs): no fault in the game's picture. The comparing tool had bloom on; off now.
 - **From Reel603 (2026-12-23)**: its folder is `../Reel603` now (was `../SegaBassNative`).
   **core603 has two lines to merge**: `../core603`'s `main` (this project's 0e9d9e8, 9ba1c94,
-  4206481, not pushed) and GitHub's; its `main` 6848e15 (pushed 2026-12-23) draws
+  4206481, ad7573a, 89db23f, not pushed) and GitHub's; its `main` 6848e15 (pushed 2026-12-23) draws
   a cut-out card's solid texels before any glass's depth ("solid texels under glass",
   its TECHNICAL 5: b46f9cc had taken the trees' reflections off Get Bass's lake), and a game
   may ask for bloom by default (`GameModule::bloom_by_default`; off unless asked).
   It touches the car windows' rule (b46f9cc): look at the first case again after the merge.
 - **2026-12-23: the fourth case and the ending**, to the ranking: the whole game
   plays through (the patient held alive for the tools). 281 pairs against
-  Supermodel, two faults open (TECHNICAL 4): the road under the car missing at two places,
-  and the group photo and name entry's letters brighter than in Supermodel and MAME's way.
+  Supermodel, two faults (TECHNICAL 4): the road under the car missing at two places, open;
+  the group photo and name entry's letters too bright, fixed (core603 89db23f, `shrunk_normals`).
 - **Next**: the missing road (the line-of-sight registers first);
   live shadows after.
 
