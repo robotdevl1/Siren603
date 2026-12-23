@@ -43,7 +43,7 @@ struct Lines : ui::GameLines {
     void save_lines(FILE* f) const override { fprintf(f, "# the vehicles' shadows: 0 the arcade's, 1 live, 2 live, high\ncar_shadows = %d\n", car_shadows); if (arcade_known) arcade_save(f, arcade); }
 };
 
-// its rows in the menus: Display's Car shadows, Game options
+// its rows in the menus: Light and shadow's Car shadows, Game options
 struct Rows : ui::GameRows {
     explicit Rows(Lines& l) : opt(l) {}
     enum Id { CAR_SHADOWS, DIFFICULTY, UNITS, LEVER, STEERING, FREE_PLAY, ATTRACT_SOUND, BACK = -1 };

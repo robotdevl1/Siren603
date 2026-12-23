@@ -18,7 +18,9 @@ the board: press 1 (the pad's Start) to start, no coin needed (Game options
 while driving, just pressing it) opens the pause menu.
 The picture fills a wide screen, with the health, the patient and the
 dial at its sides; F9 goes back to the arcade's 4:3 shape.
-Settings > Display > Car shadows: the arcade's, or live ones.
+Settings > Light and shadow > Car shadows: the arcade's, or live ones.
+Settings > CRT screen > CRT look: as on an old television (scanlines,
+Trinitron, JVC); best on a 4K screen with Resolution at 384p or 240p.
 Settings > Sound > Siren: the sirens alone.
 Game options: the arcade's own settings (difficulty, metres or feet, the
 gear lever, the wheel's force, free play, attract sound), written into the

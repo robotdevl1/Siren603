@@ -175,6 +175,9 @@ play neither). Ours peaks at 13797 of 32767 in 8.7 minutes: nothing clipped.
   `M3_AUDIO_WAV`'s recording by correlation, Play and Resume too. By numbers,
   not by ear.
 - Settings' Music moves the menus' tune only: in the game tunes come with Effects.
+- **31 00 is a voice, "automatic"** (the maintainer's ear): the game's word at the transmission choice, so it is wrong for choosing in the menus.
+  Groups 15-24, 27, 2B, 2D, 2F and 31, numbers 00-0F, each played alone: 176 different sounds, 95 or so under 1.2 s. 27 offered to
+  the maintainer (2026-12-23); the choice goes in `MESSAGE` (`src/menu_sound.cpp`). 2D, 2F and 27 left out as speech by their loudness and length (a guess).
 
 ## 4. The picture (2026-12-22)
 
@@ -439,7 +442,7 @@ Supermodel is the reference for this game's effects.
   case 3, 45 in case 4. How dark: the sun's share of a level road's light, and a fifth more (by
   day as dark as the game's, by eye).
 - The world's unit is 0.1 m: the core's lengths needed a scale (`SceneShadow::unit`, core TECHNICAL 5k).
-- **Setting**: Display, Car shadows: Arcade (the default), Live, Live, high; Quality's High and Highest
+- **Setting**: Light and shadow, Car shadows: Arcade (the default), Live, Live, high; Quality's High and Highest
   turn it on. `car_shadows` in `settings.ini`; `--live-shadows 1|2` in the headless tool, with `--from-3d` too.
 - A paler patch in the ambulance's shadow (10800) is light through the cab's windows: glass casts nothing.
 - **Checked**: off, 47 saved scenes of all four cases the same to the byte; on, looked at beside the game's own in

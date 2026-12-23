@@ -13,6 +13,8 @@ like its sister [Cab603](https://github.com/robotdevl1/Cab603).
 - **Smooth motion** at your monitor's refresh rate, anti-aliasing, and
   live shadows in place of the arcade's if you like. One **Quality** setting
   picks the rest for your machine.
+- **A CRT look** if you want it: scanlines, or in the manner of a Trinitron or a
+  JVC television, down to the arcade's own 384 lines.
 - **Sound from the arcade's sound board**, run as it is, with a slider of its
   own for the sirens.
 - **Pads, keyboard and wheels**: force feedback from the force the game works
