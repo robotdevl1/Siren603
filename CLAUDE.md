@@ -61,6 +61,7 @@ Local paths and folders off limits: @CLAUDE.local.md
 | `.claude/rules/`, `.claude/skills/` | area notes; skills `study-routine`, `mame-reference`, `check-exact`, `token-check` |
 | `PROGRESS.md`, `TECHNICAL.md` | features, status, decisions; findings |
 | `local/`, `CLAUDE.local.md` | the maintainer's notes: `HANDOVER.md`, `plans/` (not in git) |
+| `src/version.h`, `release-notes/`, `.github/workflows/release.yml` | the version (from git) and a release (TECHNICAL 6) |
 | `core603.conf` | what the core's tools read of this game |
 | `src/android/` | the Android app's part: id, activity, name, icon (TECHNICAL 6); `core/tools/build_android.sh --app` |
 | `ref/mame-src` | link to Cab603's MAME 0.289 source (not in git) |

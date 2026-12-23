@@ -570,3 +570,20 @@ the first time): `build-android-app/siren603.apk`, 2.9 MB, debug-signed. `check_
 - Test: `adb push roms/eca.zip /sdcard/Android/data/org.siren603/files/roms/` (after a first start, which makes the folder), then
   `adb shell am start -n org.siren603/.SirenActivity`; `log.txt` is in `files/`.
   A scripted run: `... --es args "'--frames 4200 --press 700:start,1000-1010:gas,2750-9999:gas'"` (just these quotes; the speed is the log's last line).
+
+### The version (`src/version.h`, `core/tools/version.cmake`)
+Written at every build: `SIREN603_VERSION` (a CMake entry, or the environment: CI's tag), else `git describe --tags --always --dirty`; a leading
+v dropped. `--version` prints it, the title screen and the menus' foot show it. Until the first tag it is the commit (`41fa33c`).
+
+### Making a release (`.github/workflows/release.yml`, from Cab603's)
+- A pushed `v*` tag builds Linux, Windows and Android, looks for game data in each package and publishes the three as a GitHub release.
+  Run by hand (Actions > Release) it only builds; the packages stay as the run's artifacts.
+- **Notes first**: `release-notes/<tag>.md` committed before the tag: a summary, then `## New`, `## Fixed`, `## Changed`, `## Known issues`
+  as needed, in a player's words. The job `notes` stops a tag without them before anything is built.
+- Before the tag: core603 pushed up to the commit core/ is at (CI cannot fetch it otherwise), `core/tools/dev/check_sharing.py`, `ctest`.
+  Then `git tag -a v0.1.0 -m "..."`, `git push origin main`, `git push origin v0.1.0`.
+- Android's key: the secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS. Without them the APK has
+  a debug key of that run's own, and the next release cannot install over it: set them before the first release.
+- **Tried here** (2026-12-23), not on GitHub: the workflow's own steps taken out of the file and run on a fresh clone as at tag v0.1.0. Linux in the
+  Ubuntu 24.04 container (tests pass, glibc 2.38), Windows with this machine's MinGW, Android debug-signed: 3.4, 3.2 and 2.8 MB, all three say 0.1.0,
+  no game bytes found (the APK unpacked). A tag without notes stops. Not run: the steps that install the tools, the upload and the publishing.

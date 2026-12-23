@@ -60,7 +60,9 @@
   under Wine (TECHNICAL 6); not on a real Windows PC yet. PLAY.txt for both as the game is today; free play from the very first start.
 - **2026-12-23: an Android app** (`src/android/`, `core/tools/build_android.sh --app`): plays the first case on a Pixel 3 at 97% of arcade speed
   by a scripted run (TECHNICAL 6). Open: a pad in the hand, the sound by ear, the later cases.
-- **Next**: stage 6 goes on: the first release.
+- **2026-12-23: ready for the first release, v0.1.0**: the version from git, README for players, `release-notes/`, the release workflow
+  (TECHNICAL 6 "Making a release"). Not published: the repository, the pushes, the tag and the Android key are the maintainer's.
+- **Next**: v0.1.0 out.
 
 ## The stages (details: the maintainer's plan)
 
