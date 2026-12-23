@@ -168,6 +168,13 @@ Supermodel is the reference for this game's effects.
 - Small, open: far left of 5026 a car park's fence is dotted in ours, even in
   Supermodel's.
 
+### Solid texels under glass: no change here (2026-12-23)
+- The core draws a cut-out card's solid texels before any glass's depth since 173904d (its
+  TECHNICAL 5, from Get Bass). It touches the car windows' rule, so old against new:
+  1200-4560 every 40 frames and 1285-1335, 1540-1550 (94 pictures, the RAM at the end), and
+  59 saved scenes of the four cases: all the same to the byte. No picture tried has such a card
+  hidden by glass; the pass is on (Cab603's races change by up to 0.08%).
+
 ### A drive found and driven (`src/drive.h`, 2026-12-22)
 - `--find-drive` forks the running board every 40 frames, tries up to 15 wheel and
   pedal positions 100 frames ahead (three copies at once; score: metres left,

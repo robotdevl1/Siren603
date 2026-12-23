@@ -27,13 +27,10 @@
 - **2026-12-23: the third case** driven to its arrival (the patient held alive for the
   tools: `--hold-health`) and compared with Supermodel up to the fourth's start
   (200 pairs): no fault in the game's picture. The comparing tool had bloom on; off now.
-- **From Reel603 (2026-12-23)**: its folder is `../Reel603` now (was `../SegaBassNative`).
-  **core603 has two lines to merge**: `../core603`'s `main` (this project's 0e9d9e8, 9ba1c94,
-  4206481, ad7573a, 89db23f, not pushed) and GitHub's; its `main` 6848e15 (pushed 2026-12-23) draws
-  a cut-out card's solid texels before any glass's depth ("solid texels under glass",
-  its TECHNICAL 5: b46f9cc had taken the trees' reflections off Get Bass's lake), and a game
-  may ask for bloom by default (`GameModule::bloom_by_default`; off unless asked).
-  It touches the car windows' rule (b46f9cc): look at the first case again after the merge.
+- **2026-12-23: core603's two lines merged** (core/ at 173904d, local, not pushed): this project's
+  seven commits and GitHub's (Reel603's: solid texels under glass, `GameModule::bloom_by_default`,
+  off unless asked; the recompiler's thread count). Nothing changes here: the first case's
+  94 pictures, car windows among them, and 59 saved scenes of all four cases the same to the byte.
 - **2026-12-23: the fourth case and the ending**, to the ranking: the whole game
   plays through (the patient held alive for the tools). 281 pairs against
   Supermodel, two faults (TECHNICAL 4): the road under the car missing on the fourth
@@ -42,7 +39,7 @@
 - **2026-12-23: live shadows** (`src/shadows.h`; core603 78edc15, `SceneShadow::unit`): the ambulance and
   the traffic cast their own shapes in place of the game's shadows. Display's Car shadows, the arcade's by
   default; TECHNICAL 4 "Live shadows".
-- **Next**: the merge of core603's two lines (above), then stage 3, sound.
+- **Next**: stage 3, sound.
 
 ## The stages (details: the maintainer's plan)
 
