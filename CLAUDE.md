@@ -44,7 +44,7 @@ Local paths and folders off limits: @CLAUDE.local.md
 | `src/game_module.*` | the game's `app::GameModule`; hooks empty but `inputs`, `eeprom_in` |
 | `src/backup.h` | a new save's coin counters cleared (TECHNICAL 2) |
 | `src/cabinet.h` | the cabinet board's answers at power on (TECHNICAL 2) |
-| `src/timing.h` | the tile chip's slow writes, the Real3D's ping-pong bit, light past white and shrunk normals, on (TECHNICAL 4) |
+| `src/timing.h` | the tile chip's slow writes, the Real3D's ping-pong bit, light past white, shrunk normals and graded contour, on (TECHNICAL 4) |
 | `src/drive.h` | the headless tool's driver: `--find-drive`, `--record-line`, `--drive`, `--hold-health` (TECHNICAL 4) |
 | `src/main.cpp`, `src/headless_main.cpp` | the window `build/siren603`, the headless tool `build/siren603_headless` |
 | `tools/romsets.json` | MAME's ROM table for `eca` (facts: chip names, CRCs, sizes) |

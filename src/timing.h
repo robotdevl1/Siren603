@@ -5,7 +5,8 @@
 // vblank it may still swap pictures (0xCDABC). Without the bit that time comes
 // out as noise, and the slow writes drop the game to half speed. And the light
 // may pass white (TECHNICAL 4 "The patient's picture too dark"), and a model its
-// matrix shrinks takes less of the sun ("The group photo"). Our code (MIT).
+// matrix shrinks takes less of the sun ("The group photo"), and a contour texture with graded
+// alpha is not cut away ("The road under the car"). Our code (MIT).
 #pragma once
 #include "core/board/model3.h"
 
@@ -15,5 +16,6 @@ inline void board_timing(m3::Model3& b) {
     b.real3d_pingpong = true;
     b.real3d.light_past_white = true;
     b.real3d.shrunk_normals = true;
+    b.real3d.graded_contour = true;
 }
 } // namespace siren

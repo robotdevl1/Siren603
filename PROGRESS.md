@@ -36,10 +36,10 @@
   It touches the car windows' rule (b46f9cc): look at the first case again after the merge.
 - **2026-12-23: the fourth case and the ending**, to the ranking: the whole game
   plays through (the patient held alive for the tools). 281 pairs against
-  Supermodel, two faults (TECHNICAL 4): the road under the car missing at two places, open;
+  Supermodel, two faults (TECHNICAL 4): the road under the car missing on the fourth
+  case's bridge, fixed (core603 a9e0fe2, `graded_contour`; the third case's gatepost is another matter, open, small);
   the group photo and name entry's letters too bright, fixed (core603 89db23f, `shrunk_normals`).
-- **Next**: the missing road (the line-of-sight registers first);
-  live shadows after.
+- **Next**: live shadows.
 
 ## The stages (details: the maintainer's plan)
 

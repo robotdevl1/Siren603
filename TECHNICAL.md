@@ -239,7 +239,7 @@ Supermodel is the reference for this game's effects.
   the plane's scenes alike by eye; no fault found in the game's picture. The
   scenes after the arrival are 2-3 s apart (our car was slow at the gate).
 - Open: our frame 21809, 1 m from the hospital with the car against the
-  gatepost, has black for ground; Supermodel's car did not stop there.
+  gatepost, has black for ground ("The gatepost" below).
 
 ### The lamps' light on the road: the tool's bloom (2026-12-23)
 - The yellow pools under the street lamps were burnt out to white in our pictures,
@@ -266,17 +266,41 @@ Supermodel is the reference for this game's effects.
   worked out between two of them. `--shots` must be multiples of 60, and
   `sm_pairs.sh` now says so when no picture fits.
 
-### Open: the road under the car missing (2026-12-23)
-- Our frames 27601-27665 (a bridge, 2261-2232 m): black where Supermodel's has
-  the asphalt, at the same place on the line. The same all along 21781-21830 (the
-  third case's gatepost, open before; Supermodel's car did not stop there).
-- **Not the drawing**: with a print at each of the walker's ways out (nodes
-  hidden, unknown links, shared first vertices, polygons discarded, texture
-  sizes) none was taken in either scene; without culling only the slab's grey
-  underside comes at 27637, nothing at 21809. The first LOD entries are
-  good. So the road is not in the display list: the game leaves it out.
-- **Guess, not tested**: what the game reads differs. Known gap: the Real3D's
-  line-of-sight results (status 20-32) read all ones here, and Supermodel makes them.
+### The road under the car missing: the bridge (2026-12-23)
+- Our frames 27601-27665 (2261-2232 m: a jump over an opened bridge): black where
+  Supermodel has the far half's asphalt. **Fixed**: `Real3D::graded_contour` (core
+  TECHNICAL 5 "Contour and the graded format"), set in `src/timing.h`.
+- The road **was** in the display list (an earlier note here said not): `M3_PICK` on the
+  black shows texture `0ed204`, format 7 with contour, before the black end wall. Its
+  alpha is 14 of 15 at most, and the contour test kept only 15. The near half has the
+  same texture blended, so it was seen.
+- **Not the line-of-sight results**: the vblank reads all nine status registers into
+  `0x1E0600` (`0xCDA30`), but nothing was seen reading 20-32 back: no access in 5000
+  frames (`M3_RAM_WATCH`), and only `0xCAE60` (1 / register 32) names them, with no
+  caller found. Two drives of 27638 frames with different values end with the same RAM but
+  for those 16 bytes, and the same picture.
+- **Not the car**: over the jump its height agrees with Supermodel's to ~0.1 m.
+
+- Of 349 pictures of the whole game (1200-36000, every 100) three change: this one and
+  24000 and 24900, where a soldier's light stick now shows in his hand (it was missing;
+  not compared, Supermodel's pictures there are of other moments).
+
+### Open, small: the gatepost at the third case's end (2026-12-23)
+- Our frames 21780-21840, 1 m from the hospital: black ground, and not a drawing fault.
+  The car stops against the post at 21742 and sinks, height -0.5 to -13 (0.1 m) by
+  21790, and stays there; the camera is then under the road, whose back is not drawn
+  (`M3_NO_CULL` with `M3_PICK` finds the road's texture above it).
+- Guess: the game's own, for a car pushed on against that post. Not seen in Supermodel,
+  whose car has not stopped there (one try from the case's start was still 205 m short).
+
+### A case started at once, for the tools (2026-12-23)
+- `case_number` (`0x1F0208`) written from frame 1015 to 2600 (one coin at 700, the gas at
+  1000-1010) starts that case in place of the first; its line is then driven from 2790
+  (`--drive-from 2790`). The bridge comes at ~5210 and not 27600. Works in ours and
+  in Supermodel; not in the tools yet (tried in scratch copies).
+- Supermodel's drives failed at the start while a keyboard that also shows as a
+  joystick was plugged in (it became the first pad): run it with
+  `SDL_JOYSTICK_BLACKLIST_DEVICES=0xVVVV/0xPPPP` (`udevadm info -n /dev/input/js0`).
 
 ### The group photo and the name's letters too bright (2026-12-23)
 - The photo (35541 on, and in name entry) and the big letters: Supermodel's are
