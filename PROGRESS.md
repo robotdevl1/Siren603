@@ -21,7 +21,10 @@
 - **2026-12-22: the whole first case**: found and driven by the headless tool
   itself (`--find-drive`, `--drive`), and in Supermodel along the same line. Two
   faults fixed: shaded walls and bridges were black, the lost patient's fade blue.
-- **Next**: the arrival and the second case against Supermodel, then the others;
+- **2026-12-23: the arrival, the score and the second case** found, driven and
+  compared with Supermodel (128 pairs). One fault: light capped at white, so the
+  patient's skin was too dark; fixed.
+- **Next**: the third and fourth cases against Supermodel;
   live shadows after.
 
 ## The stages (details: the maintainer's plan)

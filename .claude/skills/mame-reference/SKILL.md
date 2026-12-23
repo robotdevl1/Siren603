@@ -52,3 +52,5 @@ cd ref/supermodel && python3 ../../tools/dev/sm_drive.py ../lines/case1.line ../
   -- ./supermodel ROMs/eca.zip -no-sound -no-dsb -true-hz -no-vsync
 cd ../.. && tools/dev/sm_pairs.sh out/smd.log out/smd ref/lines/case1.press out/pairs
 ```
+Both cases (~275 s): `../lines/case1.line,../lines/case2.line@10150 LOG --hold-health`,
+shots and `--end` to 15630, pairs with `case2.press` (it holds both cases' presses).

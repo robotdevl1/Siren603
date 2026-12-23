@@ -3,7 +3,8 @@
 // loaded over the one on the screen; and the Real3D's ping-pong bit changes
 // once a frame: at power on the game measures from it how long after the
 // vblank it may still swap pictures (0xCDABC). Without the bit that time comes
-// out as noise, and the slow writes drop the game to half speed. Our code (MIT).
+// out as noise, and the slow writes drop the game to half speed. And the light
+// may pass white (TECHNICAL 4 "The patient's picture too dark"). Our code (MIT).
 #pragma once
 #include "core/board/model3.h"
 
@@ -11,5 +12,6 @@ namespace siren {
 inline void board_timing(m3::Model3& b) {
     b.tile_wait = true;
     b.real3d_pingpong = true;
+    b.real3d.light_past_white = true;
 }
 } // namespace siren

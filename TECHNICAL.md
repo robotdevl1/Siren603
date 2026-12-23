@@ -161,10 +161,10 @@ Supermodel is the reference for this game's effects.
   patient's loss goes red, then red to black; ours faded in blue (7780-7834 with
   the gas alone).
 - Game Over's map and the rankings look alike (not compared to the pixel).
-- **Not seen in Supermodel yet**: the arrival, the score and the second case. Its
+- **Not seen in Supermodel then**: the arrival, the score and the second case. Its
   traffic does not repeat ours: hit at ~1040 m and ~228 m in every drive, and the
-  patient is lost at 117-205 m. Writing the health counter `0x2AC120` does not
-  help: the game sets it again from another place (not found).
+  patient is lost at 117-205 m. (Both seen since: the health held, "The second
+  case driven".)
 - Small, open: far left of 5026 a car park's fence is dotted in ours, even in
   Supermodel's.
 
@@ -181,6 +181,44 @@ Supermodel is the reference for this game's effects.
   Presses alone, with no correction, part at the second bend (~1905 m).
 - The car's addresses: `tools/dev/program_map.csv`. Found from RAM at nine frames
   against the numbers on the screen.
+
+### The health and the way to the hospital, in the program (2026-12-23)
+- The health counter is `0x2AD140`; the one read before, `0x2AC120`, is a copy
+  three frames late (the state's 0x1000 bytes are copied down three times, one a
+  frame), so writing it did nothing. One less each frame. A crash lowers a ceiling
+  (`0x2AD174`, a float) and the counter runs down to it, two a frame. Held by
+  writing both: Supermodel's patient then survives its traffic (`--hold-health`).
+- Full health `0x1F0210`: 5760 frames in the first case, 4440 in the second.
+- The metres shown are worked out at `0x74700`: a length for each case
+  (`0x13127C`: 2499, 1934, 2283, 3384 m) less the way done. The word used before
+  (`0x3B44C8`) is in an object made anew for each case, and read 0 in the second.
+  Found with `M3_RAM_WATCH` and `fn.py`; the sum agrees with four pictures.
+
+### The second case driven (2026-12-23)
+- Driving begins at ~10190 after the first case's line (arrival 7602, score to
+  ~8300, scenes 8450-10100); the gas from 10150. The third's begins at ~16400.
+- The search with 100 frames' look-ahead took no damage but ran out of time 28 m
+  short (it brakes hard at 11270, 12390, 13950); with `--look-ahead 160` from 11230
+  500 frames faster, with some crashes; the last 300 frames again with 90. Arrival
+  at 14091, health 2.8, 3253 points, total 8482.
+- The driver's "arrived" means 3 m left, not the game's arrival: with health 0.7
+  there the patient was lost at the gate. Look at the pictures after it.
+- `--break` and `--watch` run the interpreter: far too slow deep into a game.
+- **Against Supermodel** (`sm_drive.py` over both cases, 128 pairs from 229 m of
+  the first case): arrival, score, the title and scenes, and the second drive to
+  12 m of the hospital. Buildings, light, signs and texts alike. The bend arrows
+  cycle red to yellow in both, not in step. The second arrival's scenes and the
+  third case not compared.
+
+### The patient's picture too dark (2026-12-23)
+- The patient in the corner was plain tan where Supermodel's skin is nearly white,
+  in both cases: that viewport has sun 1.0 and ambient 0.6, and our light was
+  capped at 1. Now `Real3D::light_past_white` (core TECHNICAL 5 "A Step 2.x
+  game's light past white"), set in `src/timing.h`. Also right by it: the doctor's
+  white coat and the yellow road lines in the arrival, the glare on leaving the
+  garage (10854).
+- Of the 128 pairs 65 nearer to Supermodel's, 17 farther: the two most (8068,
+  8127) are scenes a few frames apart, seen to be alike. Exact over 3600 frames.
 
 ### Into a game, for the tools
 One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from

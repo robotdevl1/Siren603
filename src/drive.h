@@ -5,6 +5,7 @@
 //                        --press (Linux; ~2.5 minutes for a case)
 //   --record-line FILE   the car's place, heading, speed and wheel, a line a frame
 //   --drive FILE         drives along such a line, putting itself right
+//   --look-ahead N       frames --find-drive tries a position for (default 100; more: fewer hard brakings, slower)
 //   --drive-from N       the frame any of them begins (default 2790, the first case)
 // The car's addresses: tools/dev/program_map.csv. Our code (MIT).
 #pragma once
@@ -25,18 +26,25 @@
 namespace siren {
 
 class Driver {
-    enum : uint32_t { HEALTH = 0x2ac120, CAR_X = 0x2ac194, CAR_Z = 0x2ac19c, SPEED = 0x2ac1e0, FWD_X = 0x2ac1fc, FWD_Z = 0x2ac204, TO_HOSPITAL = 0x3b44c8 };
+    enum : uint32_t { HEALTH = 0x2ac120, CAR_X = 0x2ac194, CAR_Z = 0x2ac19c, SPEED = 0x2ac1e0, FWD_X = 0x2ac1fc, FWD_Z = 0x2ac204,
+                    CASE = 0x1f0208, FULL_HEALTH = 0x1f0210, WAY = 0x1f0368, WAY_DONE = 0x38, WAY_LENGTHS = 0x13127c };
     static constexpr float KMH = 21.7f;          // a speed of 1 in the game
-    static constexpr float HEALTH_POINT = 58.9f; // its health counter's steps in one point shown
     struct At { float x, z, v, fx, fz, wheel; };
     struct Try { int wheel, then, gas, brake; };
 
     static int word(const m3::Model3& b, uint32_t a) { return int(uint32_t(b.ram[a]) << 24 | uint32_t(b.ram[a + 1]) << 16 | uint32_t(b.ram[a + 2]) << 8 | b.ram[a + 3]); }
     static float real(const m3::Model3& b, uint32_t a) { const int v = word(b, a); float f; memcpy(&f, &v, 4); return f; }
+    // metres to the hospital: the case's length less the way done, as the game works it out for the screen
+    static float to_hospital(const m3::Model3& b) {
+        const uint32_t way = uint32_t(word(b, WAY)), n = uint32_t(word(b, CASE));
+        if (n > 3 || way < 0x1000 || way > 0x7fff00) return 1e6f;
+        return std::max(0.f, 10 * (real(b, WAY_LENGTHS + 4 * n) - real(b, way + WAY_DONE)));
+    }
     static At car(const m3::Model3& b) { return {real(b, CAR_X), real(b, CAR_Z), real(b, SPEED), real(b, FWD_X), real(b, FWD_Z), float(b.inputs.analog[0])}; }
 
     std::string find_, record_, drive_;
     uint64_t from_ = 2790;
+    int ahead_ = 100;   // frames a try is driven before it is judged
     FILE* out_ = nullptr;
     std::vector<At> line_;
     size_t at_ = 0;
@@ -67,7 +75,7 @@ class Driver {
     }
 
 #ifdef __linux__
-    static constexpr int STEP = 40, AHEAD = 100;
+    static constexpr int STEP = 40;
     // runs each try in a copy of this process, three at once: true in a copy
     bool tries(m3::Model3& b, const std::vector<Try>& v, std::vector<Try>& tried, std::vector<float>& score) {
         std::vector<int> fds;
@@ -96,8 +104,8 @@ class Driver {
     }
     void in_copy(m3::Model3& b) {
         const int k = int(b.frame - copy_from_);
-        if (k >= AHEAD) {   // metres left, damage beyond the clock's, less for speed
-            float s = float(word(b, TO_HOSPITAL)) + 0.5f * float(std::max(0, copy_health_ - word(b, HEALTH) - k)) - 0.3f * KMH * real(b, SPEED)
+        if (k >= ahead_) {   // metres left, damage beyond the clock's, less for speed
+            float s = to_hospital(b) + 0.5f * float(std::max(0, copy_health_ - word(b, HEALTH) - k)) - 0.3f * KMH * real(b, SPEED)
                     + 0.01f * float(std::abs(copy_try_.wheel - copy_wheel_)) + 0.003f * float(std::abs(copy_try_.wheel - 0x80));
             if (!std::isfinite(s)) s = 1e9f;
             _exit(write(pipe_, &s, 4) == 4 ? 0 : 1);
@@ -112,7 +120,7 @@ class Driver {
             copy_from_ = b.frame; copy_health_ = word(b, HEALTH); copy_wheel_ = now_.wheel;
             std::vector<Try> t; std::vector<float> s;
             if (tries(b, {{0x80, 0x80, 0xff, 0}, {0x6c, 0x80, 0xff, 0}, {0x94, 0x80, 0xff, 0}}, t, s)) return;
-            const float v = real(b, SPEED) * KMH, good = float(word(b, TO_HOSPITAL)) - v / 3.6f * AHEAD / 57.5f * 0.93f - 0.3f * v + 1.5f;
+            const float v = real(b, SPEED) * KMH, good = to_hospital(b) - v / 3.6f * float(ahead_) / 57.5f * 0.93f - 0.3f * v + 1.5f;
             if (*std::min_element(s.begin(), s.end()) > good)   // straight on costs damage or way: look wider
                 if (tries(b, {{0x00, 0x80, 0xff, 0}, {0x00, 0x30, 0xff, 0}, {0x30, 0x60, 0xff, 0}, {0x50, 0x80, 0xff, 0}, {0xff, 0x80, 0xff, 0}, {0xff, 0xd0, 0xff, 0},
                               {0xd0, 0xa0, 0xff, 0}, {0xb0, 0x80, 0xff, 0}, {0x80, 0x20, 0xff, 0}, {0x80, 0xe0, 0xff, 0}, {0x00, 0x00, 0, 0xff}, {0xff, 0xff, 0, 0xff}}, t, s)) return;
@@ -129,14 +137,15 @@ class Driver {
 
 public:
     static const char* usage() {
-        return "            [--find-drive FILE | --record-line FILE | --drive FILE] [--drive-from N]  (tests: a way to the hospital found, as --press's;\n"
-               "             the car's line recorded; a recorded line driven, from frame N, default 2790)\n";
+        return "            [--find-drive FILE | --record-line FILE | --drive FILE] [--drive-from N] [--look-ahead N]  (tests: a way to the hospital found, as --press's;\n"
+               "             the car's line recorded; a recorded line driven, from frame N, default 2790;\n             frames each try of the search runs, default 100)\n";
     }
     bool arg(const std::string& a, const std::function<std::string()>& next) {
         if (a == "--find-drive") find_ = next();
         else if (a == "--record-line") record_ = next();
         else if (a == "--drive") drive_ = next();
         else if (a == "--drive-from") from_ = strtoull(next().c_str(), nullptr, 10);
+        else if (a == "--look-ahead") ahead_ = std::clamp(atoi(next().c_str()), 60, 300);
         else return false;
         return true;
     }
@@ -155,10 +164,10 @@ public:
     void inputs(m3::Model3& b) {
         if (done_ || b.frame < from_ || (!out_ && line_.empty())) return;
         if (copy_) { in_copy(b); return; }
-        const int left = word(b, TO_HOSPITAL), health = word(b, HEALTH);
+        const int left = int(to_hospital(b)), health = word(b, HEALTH);
         if (b.frame > from_ + 200 && (left <= 3 || health <= 0)) {
             done_ = true;
-            printf("drive: %s at frame %llu, %d m left, health %.1f", left <= 3 ? "arrived" : "the patient lost", (unsigned long long)b.frame, left, health / HEALTH_POINT);
+            printf("drive: %s at frame %llu, %d m left, health %.1f", left <= 3 ? "arrived" : "the patient lost", (unsigned long long)b.frame, left, 100. * health / std::max(1, word(b, FULL_HEALTH)));
             if (!line_.empty()) printf(", at most %.1f m off the line", worst_ / 10);
             printf("\n");
             if (out_) { fclose(out_); out_ = nullptr; }

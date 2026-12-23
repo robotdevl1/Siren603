@@ -47,6 +47,7 @@ struct Headless : app::HeadlessGame {
     bool arg(const std::string& a, const std::function<std::string()>& next) override { return driver.arg(a, next); }
     bool before_power(m3::Model3&) override { return driver.ready(); }
     ui::LogoBoard logo_board() override { return {}; }
+    void from_3d(m3::Model3& b, m3::Scene&) override { board_timing(b); }
     void inputs(m3::Model3& b) override {
         if (b.frame == 0) backup_counters_ready(b);   // (the headless tool has no eeprom_in)
         cabinet_connect(b);

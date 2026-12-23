@@ -20,8 +20,17 @@ address,name,what,how found
 0x9A8A0,picture_chars_load,copies a still picture's characters from ROM into character RAM (inner loop),write log; fn.py
 0x9AAB4,picture_palette_load,copies a palette from ROM (inner loop),write log; fn.py
 0xD0D04,tile_map_load,copies a tile map from ROM adding a base (inner loop),write log; fn.py
-0x2AC120,health,the health shown x 58.9; one less each frame; set from elsewhere (writing it does not last),RAM against the screen
+0x1F0204,total_score,the points shown at the end of a case,RAM against the screen
+0x1F0208,case_number,"0 the first case, 1 the second..",fn.py
+0x1F0210,full_health,the health counter at a case's start: 5760 the first (as read during it) and 4440 the second: 100 shown,RAM against the screen
+0x1F0368,way,"pointer; +0x38 float: the way done (10 m)",fn.py
+0x13127C,way_lengths,"four floats, one a case: 249.9 193.4 228.3 338.4 (10 m)",fn.py
+0x74700,metres_to_hospital,"way_lengths[case] less the way done, not below a floor",fn.py
+0x53798,health_clock,"takes from the health each frame, two when above the ceiling a crash lowers",fn.py
+0x2AD140,health_master,"the health counter itself; copied down 0x2AE140, 0x2AF140, 0x2AC120, a frame each",M3_RAM_WATCH
+0x2AD174,health_ceiling,float; a crash lowers it and the counter runs down to it,fn.py
+0x2AC120,health,"the health as drawn: a copy, three frames late, of 0x2AD140",RAM against the screen
 0x2AC194,car_place,"the ambulance's x, y, z: floats, 0.1 m",RAM against the screen
 0x2AC1E0,car_speed,float; x 21.7 = km/h,RAM against the screen
 0x2AC1FC,car_forward,"unit vector x, y, z: where the car points",RAM against the screen
-0x3B44C8,to_hospital,metres left as shown (32-bit),RAM against the screen
+0x3B44C8,to_hospital,"metres left as shown, first case only: in an object on the heap (second case 0x3C8D40); use 0x74700's sum",RAM against the screen

@@ -7,8 +7,8 @@ set -euo pipefail
 [ $# = 4 ] || { sed -n '4,6p' "$0"; exit 2; }
 log=$1 sm=$2 presses=$3 out=$4
 mkdir -p "$out/ours" "$out/save"; rm -f "$out"/p*.png "$out"/ours/f*.png
-# "SM-frame our-frame", a place once only (the line's index stands still after a loss)
-sed -nE 's/^([0-9]+): .* at ([0-9]+) health.*/\1 \2/p' "$log" | awk '$2 != q {print $1, 2790 + $2; q = $2}' > "$out/pairs.txt"
+# "SM-frame our-frame", a place once only (our frame stands still after a loss)
+sed -nE 's/^([0-9]+): .* at ([0-9]+)( health.*)?$/\1 \2/p' "$log" | awk '$2 != q {print $1, $2; q = $2}' > "$out/pairs.txt"
 [ -s "$out/pairs.txt" ] || { echo "$log: no places in it"; exit 1; }
 shots=$(awk '{print $2}' "$out/pairs.txt" | sort -nu | paste -sd,)
 build/siren603_headless --frames $((${shots##*,} + 1)) --shot "$shots" --press "$(cat "$presses")" --out "$out/ours" --save "$out/save" --no-sound --gpu 496x384 > "$out/ours.log" 2>&1
