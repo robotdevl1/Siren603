@@ -12,6 +12,8 @@ void register_looks();
 ui::LogoBoard logo_board();
 // the logo from the title screen's layer 2
 bool make_logo(const m3::Model3& b, std::vector<uint32_t>& rgba, int& w, int& h);
+// the band across the menus: an old heart monitor, its beat moving (menu_band.cpp)
+void draw_monitor(ui::Canvas& c, float y, float name_w, float time, float alpha);
 // the menus' letters, the BEST OFFICERS list's (menu_font.cpp)
 void font_look(ui::ArcadeLook& look);
 

@@ -9,10 +9,10 @@
 namespace siren {
 
 void register_looks() {
-    // the menus' colours: a band in the ambulance's white and red, the lines
-    // in the logo's heart trace green, the chosen row in its panel's green
+    // the menus' colours: the lines in the logo's heart trace green, the chosen
+    // row in its panel's green
     ui::ArcadeLook look;
-    look.menu_band = {0xF8F8F8, 0xD01020, 0xD01020, 0xD01020, 0xD01020, 0xD01020, 0xD01020, 0xF8F8F8};
+    look.band_draw = draw_monitor;
     look.menu_edge = 0x28C840;
     look.menu_bar_l = 0x00703C;
     look.menu_bar_r = 0x003C20;
@@ -20,11 +20,17 @@ void register_looks() {
     ui::set_arcade_look("", look);   // no game made yet: the colours alone
     look.logo_frame = 900;           // the title stands still from ~680 to ~1140
     look.tile_logo = make_logo;
-    // the title picture: the ambulance on two wheels by the lake, the sky free
-    // above it; the patient's inset is a viewport of priority 2
-    look.title_frame = 2700;
+    // the title picture: the ambulance's jump at sunset, late in the attract
+    // mode. It is at the foot of the arcade's view, so the view is drawn with
+    // the road below it, and cut to put the ambulance between the logo and
+    // the band. (The patient's inset, in other scenes, is of priority 2)
+    look.title_frame = 8550;
     look.title_hud = 2;
-    look.title_centre_x = 0.475f;
+    look.title_view = 0.6f;
+    look.title_size = 1.6f;
+    look.title_top = 0.295f;
+    look.title_centre_x = 0.4625f;
+    look.logo_version = 2;   // 2: this title picture (1: the lake's, frame 2700)
     font_look(look);
     ui::set_arcade_look("eca", look);
 }

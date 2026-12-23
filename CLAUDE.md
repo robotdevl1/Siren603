@@ -46,7 +46,7 @@ Local paths and folders off limits: @CLAUDE.local.md
 | `src/cabinet.h` | the cabinet board's answers at power on (TECHNICAL 2) |
 | `src/timing.h` | the tile chip's slow writes, the Real3D's ping-pong bit, light past white, shrunk normals and graded contour, on (TECHNICAL 4) |
 | `src/shadows.h` | live shadows in place of the game's own; `--live-shadows 1\|2` (TECHNICAL 4) |
-| `src/look.*`, `src/menu_font.cpp` | the menus' logo, title picture, colours and letters (TECHNICAL 5) |
+| `src/look.*`, `src/menu_font.cpp`, `src/menu_band.cpp` | the menus' logo, title picture and colours; letters; heart monitor band (TECHNICAL 5) |
 | `src/drive.h` | the headless tool's driver: `--find-drive`, `--record-line`, `--drive`, `--hold-health` (TECHNICAL 4) |
 | `src/main.cpp`, `src/headless_main.cpp` | the window `build/siren603`, the headless tool `build/siren603_headless` |
 | `tools/romsets.json` | MAME's ROM table for `eca` (facts: chip names, CRCs, sizes) |

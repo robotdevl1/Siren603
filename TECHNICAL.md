@@ -370,7 +370,7 @@ One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
 ## 5. The menus in the game's look (`src/look.*`, `src/menu_font.cpp`, 2026-12-23)
 
 Made on the player's machine by the core's logo run (its TECHNICAL 2h-2m2), from
-power on with a blank EEPROM and backup RAM; ~18 s on the HD 620 laptop.
+power on with a blank EEPROM and backup RAM; 20 s on the HD 620 laptop.
 `siren603_headless --arcade-pieces DIR --gpu 1280x720` and `--logo FILE` make them without a window.
 
 ### The logo: the title screen's layer 2
@@ -399,6 +399,15 @@ power on with a blank EEPROM and backup RAM; ~18 s on the HD 620 laptop.
   colours. `font_narrow` 0.76 for rows and hints. Open, small: two names in
   Controls are still cut (WHEEL TURN FOR FULL LOCK, FORCE FEEDBACK STRENGTH).
 
-### The title picture: frame 2700
-The ambulance on two wheels by the lake, in the attract's drive. The patient's
-window is a viewport of its own, priority 2 (`title_hud`); its frame is a tile layer, never in this picture.
+### The title picture: frame 8550
+The ambulance's jump at sunset, late in the attract mode (the maintainer's choice of eight; before it
+frame 2700, on two wheels by the lake). It stands at the foot of the arcade's view; every scene
+looked at has road well below that, so the view is drawn at 0.6 and cut (`title_view`, `title_size`,
+`title_top`) with the ambulance between the logo and the band. Checked at 1280x720 and 800x600.
+- In the drive's scenes (1200-2800) the patient's window is a viewport of its own, priority 2
+  (`title_hud`); its frame is a tile layer, never in this picture.
+- Not usable: ~8940-9150 (the fire, the aeroplane) are still pictures in tile layers, no 3D.
+
+### The band: a heart monitor (`src/menu_band.cpp`)
+The maintainer's idea: a beige bezel, a dark screen with a grid, two beats at the left and a flat line on to the
+logo. A bright spot draws it in 4 s; what it drew fades by its colour, not its alpha, since the pieces overlap.

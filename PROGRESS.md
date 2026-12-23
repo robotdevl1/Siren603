@@ -44,9 +44,9 @@
 - **2026-12-23: smooth motion's faults** (the maintainer's laptop test): the ambulance's shadow, the boy's head,
   the heart's trace and a plane jumped about in the in-between pictures; fixed in the core (4eb7e69). TECHNICAL 4.
 - **2026-12-23: the menus in the game's look**: its logo, the BEST OFFICERS letters and a title picture (the
-  ambulance on two wheels), made from the player's ROMs at the first start (~18 s); green and red from the
-  logo and the car. TECHNICAL 5. The band across the menus is still plain stripes: a heart monitor's is planned.
-- **Next**: the menus' heart monitor band, then stage 3, sound, with the menus' music and sounds.
+  ambulance's jump at sunset), made from the player's ROMs at the first start (~20 s); a heart monitor
+  across them, its beat moving. TECHNICAL 5.
+- **Next**: stage 3, sound, with the menus' music and sounds.
 
 ## The stages (details: the maintainer's plan)
 
