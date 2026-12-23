@@ -49,7 +49,7 @@ it at once. The first seconds after a start can be slower.
 Saves (the cabinet's EEPROM and backup RAM: records, test-menu settings)
 are kept in save/.
 
-Needs Windows 10 or 11 (64-bit) and a GPU driver with Vulkan 1.3 (AMD,
+Needs Windows 10 or 11 (64-bit) and a GPU driver with Vulkan 1.1 or newer (AMD,
 NVIDIA and Intel's current drivers have it).
 Unpack it into a folder you can write to (your Documents, a games folder;
 not Program Files): it keeps data/, cache/ and save/ beside itself.

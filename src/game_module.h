@@ -18,6 +18,7 @@
 #include "shadows.h"
 #include "sound_places.h"
 #include "timing.h"
+#include "version.h"
 #include "wide.h"
 #include <algorithm>
 #include <atomic>
@@ -162,10 +163,10 @@ class Module : public app::GameModule {
 public:
     // ---- identity
     std::string name() const override { return "Siren603"; }
-    std::string version() const override { return "0.0"; }
+    std::string version() const override { return siren603_version(); }
     ui::ProgramText program_text() const override {
         ui::ProgramText t;
-        t.name = "Siren603"; t.version = "0.0";
+        t.name = "Siren603"; t.version = version();
         t.tagline = "Emergency Call Ambulance"; t.caption = "for your own ROMs";
         t.music_help = "The menus' tune. In the game, tunes and effects come from one board: Effects.";
         t.effects_help = "The game's sound: tunes, voices, crashes, traffic.";

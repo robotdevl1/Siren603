@@ -1,0 +1,165 @@
+# Builds Siren603 for Linux, Windows and Android (ARM64) on Ubuntu 24.04 and,
+# for a v* tag, publishes the three packages as a GitHub release. Run it by hand (Actions >
+# Release > Run workflow) for a build only: the packages are kept as the
+# run's artifacts. The packages hold no part of any game (TECHNICAL 6).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# the program's version (core/tools/version.cmake): the tag (its v dropped); else the commit, by git describe.
+env:
+  SIREN603_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+
+jobs:
+  # a release says what is new in words (as Cab603's): a v* tag needs
+  # release-notes/<tag>.md (a summary, then New / Fixed / Changed lists), checked before any build
+  notes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - name: The release notes are there
+        if: github.ref_type == 'tag'
+        run: |
+          f="release-notes/$GITHUB_REF_NAME.md"
+          [ -s "$f" ] || { echo "::error::$f is missing: write the release notes (TECHNICAL 6 'Making a release') and tag again"; exit 1; }
+          grep -q '^## ' "$f" || { echo "::error::$f has no lists (## New / ## Fixed / ## Changed)"; exit 1; }
+
+  linux:
+    needs: notes
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            g++ cmake ninja-build python3 git pkg-config libvulkan-dev glslc \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libxtst-dev \
+            libwayland-dev wayland-protocols libxkbcommon-dev libdecor-0-dev libegl-dev \
+            libpipewire-0.3-dev libpulse-dev libasound2-dev libudev-dev libdbus-1-dev libusb-1.0-0-dev
+      - name: Build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DD2_FETCH_SDL=ON
+          cmake --build build --target siren603 core603_tests --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Package
+        run: |
+          OUT=dist/Siren603
+          mkdir -p "$OUT/roms"
+          cp build/siren603 "$OUT/"
+          strip "$OUT/siren603"
+          cp tools/package/PLAY.txt tools/package/siren603.sh tools/package/siren603-log.sh core/assets/fonts/OFL-Outfit.txt "$OUT/"
+          chmod +x "$OUT/siren603.sh" "$OUT/siren603-log.sh" "$OUT/siren603"
+          tar -C dist -czf dist/Siren603-linux-x64.tar.gz Siren603
+          if tar tzf dist/Siren603-linux-x64.tar.gz | grep -E '/(data|cache)/|\.bin$'; then echo "error: game data in the package"; exit 1; fi
+          echo "needs glibc $(objdump -T "$OUT/siren603" | grep -oE 'GLIBC_[0-9.]+' | sort -t. -k2,2n -k3,3n -u | tail -1 | cut -d_ -f2) or newer"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Siren603-linux-x64
+          path: dist/Siren603-linux-x64.tar.gz
+
+  windows:
+    needs: notes
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            mingw-w64 gcc cmake ninja-build python3 git glslc
+          # the posix thread model (std::thread through winpthreads, linked in statically)
+          sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+          sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+      - name: Build and package
+        run: core/tools/build_windows.sh --package
+      - name: Rename
+        run: mv dist/Siren603-win64.zip dist/Siren603-windows-x64.zip
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Siren603-windows-x64
+          path: dist/Siren603-windows-x64.zip
+
+  android:
+    needs: notes
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            gcc cmake ninja-build python3 git glslc
+          # the NDK version core/tools/build_android.sh asks for, and what Gradle builds against
+          NDK=$(sed -n 's/^NDK_VERSION=//p' core/tools/build_android.sh)
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "ndk;$NDK" "platforms;android-33" "build-tools;34.0.0" >/dev/null
+      - name: Build
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SIREN603_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SIREN603_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          export JAVA17_HOME="$JAVA_HOME"   # from setup-java
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            export SIREN603_VERSION_NAME="${GITHUB_REF_NAME#v}" SIREN603_VERSION_CODE="$GITHUB_RUN_NUMBER"
+          fi
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            # signed with the project's key: updates install over earlier releases
+            export SIREN603_KEYSTORE="$RUNNER_TEMP/siren603.p12"
+            echo "$KEYSTORE_BASE64" | base64 -d > "$SIREN603_KEYSTORE"
+            [ -n "$SIREN603_KEY_ALIAS" ] || unset SIREN603_KEY_ALIAS
+            core/tools/build_android.sh --app --release
+            rm -f "$SIREN603_KEYSTORE"
+          else
+            echo "::warning::no ANDROID_KEYSTORE_BASE64 secret: a debug-signed APK"
+            core/tools/build_android.sh --app
+          fi
+          mkdir -p dist
+          cp build-android-app/siren603.apk dist/Siren603-android-arm64.apk
+          if unzip -l dist/Siren603-android-arm64.apk | grep -E '(data|roms|cache)/|\.(bin|zip)$'; then echo "error: game data in the package"; exit 1; fi
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Siren603-android-arm64
+          path: dist/Siren603-android-arm64.apk
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows, android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - uses: actions/download-artifact@v6
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/Siren603-linux-x64.tar.gz dist/Siren603-windows-x64.zip dist/Siren603-android-arm64.apk \
+            --repo "$GITHUB_REPOSITORY" --title "Siren603 $GITHUB_REF_NAME" \
+            --notes-file "release-notes/$GITHUB_REF_NAME.md" --generate-notes   # ours first, GitHub's list of changes after

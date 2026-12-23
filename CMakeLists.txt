@@ -30,7 +30,18 @@ set(ROMSETS_C ${CMAKE_BINARY_DIR}/romsets_json.c)
 add_custom_command(OUTPUT ${ROMSETS_C}
   COMMAND ${CMAKE_COMMAND} -DIN=${CMAKE_SOURCE_DIR}/tools/romsets.json -DOUT=${ROMSETS_C} -DNAME=romsets_json -P ${CORE_DIR}/tools/embed.cmake
   DEPENDS ${CMAKE_SOURCE_DIR}/tools/romsets.json ${CORE_DIR}/tools/embed.cmake COMMENT "embedding romsets.json")
-add_library(siren603_game STATIC src/game_module.cpp src/look.cpp src/menu_band.cpp src/menu_sound.cpp src/menu_font.cpp ${ROMSETS_C})
+
+# the program's version (src/version.h; core/tools/version.cmake): checked on every build,
+# the source rewritten only when it changed
+set(SIREN603_VERSION "" CACHE STRING "the program's version (empty: SIREN603_VERSION from the environment, else git describe)")
+set(VERSION_CPP ${CMAKE_BINARY_DIR}/version.cpp)
+add_custom_target(version_cpp
+  COMMAND ${CMAKE_COMMAND} -DOUT=${VERSION_CPP} -DSRC=${CMAKE_SOURCE_DIR} -DVERSION=${SIREN603_VERSION} -DVERSION_ENV=SIREN603_VERSION -DVERSION_FUNC=siren603_version -P ${CORE_DIR}/tools/version.cmake
+  BYPRODUCTS ${VERSION_CPP} COMMENT "the program's version")
+
+add_library(siren603_game STATIC src/game_module.cpp src/look.cpp src/menu_band.cpp src/menu_sound.cpp src/menu_font.cpp ${ROMSETS_C} ${VERSION_CPP})
+add_dependencies(siren603_game version_cpp)
+target_include_directories(siren603_game PRIVATE ${CMAKE_SOURCE_DIR}/src)   # version.cpp: src/version.h
 target_link_libraries(siren603_game PUBLIC core603_ui)
 
 add_executable(siren603_headless src/headless_main.cpp ${CORE603_WIN_RC})
