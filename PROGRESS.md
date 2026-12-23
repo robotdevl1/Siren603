@@ -51,7 +51,10 @@
 - **2026-12-23: the maintainer's first try on the SER8** (fine at the highest settings), and what it asked for: a Siren slider, the
   directions 1.7 times as loud (TECHNICAL 3), a pad's Start opening the pause menu at once at the wheel (TECHNICAL 2),
   cars in the air with pale shadows of their own shape (TECHNICAL 4 "Cars in the air").
-- **Next**: stage 4, controls and settings.
+- **2026-12-23: controls and settings** (stage 4): the game's own controls (lever up / down or a 4-speed gate, VIEW), force feedback on
+  wheels and rumble in crashes from the force the game sends its cabinet, and Game options with its own settings and free play
+  (TECHNICAL 2). Open: the force by hand on a real wheel; what it sends the cabinet's other parts.
+- **Next**: stage 5, widescreen with the HUD placed for it.
 
 ## The stages (details: the maintainer's plan)
 

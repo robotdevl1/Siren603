@@ -77,6 +77,35 @@ them itself, but not the coin counters.
 - Used for the pad's Start: at the wheel a press opens the pause menu at once; in the scenes a tap is
   still the cabinet's START (it winds them forward), held it is the pause menu. Seen in the window, both.
 
+### The controls and the wheel's force (`src/controls.h`, 2026-12-23)
+- The input word `0x1E0090` holds the ports inverted (IN1, port D, IN2, IN0, a byte each), `0x1E0094` what was newly
+  pressed. **The lever is not where MAME has it** (its 0x40 / 0x80 of IN2): with GEAR LEVER at UP/DOWN a press of 0x10 is a
+  gear up, 0x20 one down (`0x2A7F0`); at 4-SPEED the gate is Daytona's (0x50, 0x60, 0x10, 0x20 the gears 1-4,
+  nothing held: neutral). Seen on the dial, both ways. The game's own words for MT: "4-speed manual transmission".
+- **VIEW**: any of IN2's low four bits, newly pressed, changes to the next view (`0xBBFE0`).
+- Until now the core's Daytona lever was used here: a gear held 0x10 and 0x40 or the like, so UP/DOWN heard presses
+  that were not the player's. The game has its own actions now (`GameModule::actions`; the core's TECHNICAL 2s).
+- **The force** (`0x23FA8`, once a frame while driving): a sum of terms (a spring growing with the speed, the front wheels,
+  a crash's shake), limited to 6, 10, 14, 18, 22, 26 or 30 by STEERING REACTION 1-7 (table `0xF6958`), changing by at most 8 a
+  frame, made a byte by a table (`0xF63B0`) and sent on port E: bit 6 the side (set: to the right, found against the wheel's
+  place over case 1: -0.55), bits 0-5 how hard. With no force 0x00 and 0x40 take turns. Bytes from 0x80 on are not forces.
+- Ours: the byte becomes the core's motor (`DriveBoard::Motor`), 30 its full strength (a choice: the real motor's is not known).
+- **A crash** sets a shake in the car's state (+0x95C: 1 to 4 for two or three frames, by how hard it was). Pads rumble with it, fading over
+  14 frames; the force alone does not tell a crash, a quick turn of the wheel swings it as fast.
+- `siren603_headless --print-force`: a frame's byte, force and shake.
+
+### The game's settings (`src/arcade_settings.h`, 2026-12-23)
+- The EEPROM is laid out as Daytona USA 2's: "M3SEGA", a CRC-16 of bytes 12-69, the record there and again at 70.
+  In RAM the same block is at `0x1E0110`. In the record (from byte 12): 11 the coin setting, 12 the country (3 export), 21 ADVERTISE
+  SOUND, 22 GEAR LEVER (0 up/down, 1 4-speed), 23 GAME OVER COLOR (0 black, 1 blue, 2 green, 3 cyan, 4 red as it comes, 5 purple, 6 yellow, 7 white), 24 its LINE,
+  25 its SOUND, 26 MILE/METER (1 miles), 27 SIREN VOLUME (1 MIN, 8 "7"), 28 STEERING REACTION (0 off), 29 DIFFICULTY
+  (0 very easy .. 2 normal .. 4 very hard), 34 TOURNAMENT MODE.
+- Found by changing each once in the TEST menu and comparing the RAM; the values from its pictures, eight presses each.
+- The EEPROM's settings win over an older backup RAM's at power on (difficulty, miles and coin setting 27 so changed).
+- **Coin setting 27 is free play**: "FREE PLAY" on the title, START begins the select.
+- Game options has difficulty, units, gear lever, wheel force, free play (on the first time, as in Cab603) and
+  the attract sound; the rest stays in the TEST menu (F2).
+
 ## 3. Sound
 
 ### First look (2026-12-22)
