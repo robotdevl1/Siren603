@@ -30,7 +30,7 @@ set(ROMSETS_C ${CMAKE_BINARY_DIR}/romsets_json.c)
 add_custom_command(OUTPUT ${ROMSETS_C}
   COMMAND ${CMAKE_COMMAND} -DIN=${CMAKE_SOURCE_DIR}/tools/romsets.json -DOUT=${ROMSETS_C} -DNAME=romsets_json -P ${CORE_DIR}/tools/embed.cmake
   DEPENDS ${CMAKE_SOURCE_DIR}/tools/romsets.json ${CORE_DIR}/tools/embed.cmake COMMENT "embedding romsets.json")
-add_library(siren603_game STATIC src/game_module.cpp src/look.cpp src/menu_band.cpp src/menu_font.cpp ${ROMSETS_C})
+add_library(siren603_game STATIC src/game_module.cpp src/look.cpp src/menu_band.cpp src/menu_sound.cpp src/menu_font.cpp ${ROMSETS_C})
 target_link_libraries(siren603_game PUBLIC core603_ui)
 
 add_executable(siren603_headless src/headless_main.cpp ${CORE603_WIN_RC})

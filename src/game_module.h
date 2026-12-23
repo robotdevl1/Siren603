@@ -13,6 +13,7 @@
 #include "cabinet.h"
 #include "drive.h"
 #include "look.h"
+#include "menu_sound.h"
 #include "shadows.h"
 #include "timing.h"
 #include <algorithm>
@@ -116,6 +117,7 @@ public:
         ui::ProgramText t;
         t.name = "Siren603"; t.version = "0.0";
         t.tagline = "Emergency Call Ambulance"; t.caption = "for your own ROMs";
+        t.music_help = "The menus' tune. In the game, tunes and effects come from one board: Effects.";
         t.program = "siren603"; t.headless = "siren603_headless"; t.app_id = "org.siren603";
         return t;
     }
@@ -134,13 +136,13 @@ public:
     ui::GameRows* rows() override { return &rows_; }
     std::unique_ptr<m3::WideLayout> wide_layout() override { return std::make_unique<Wide>(); }
     void render_flags() override { shadows_ = lines_.car_shadows; }   // read by the scene thread's next walk
-    void prepare(app::Shell& s) override { s.prep.logo_board = siren::logo_board(); s.prep.title = [](const std::string&) { return std::string("Emergency Call Ambulance"); }; }   // the menus' logo, font and title picture (look.h)
+    void prepare(app::Shell& s) override { sh_ = &s; s.fe.did = [this](ui::FrontEnd::Did d) { menu_sound_.did(d); }; s.prep.logo_board = siren::logo_board(); s.prep.title = [](const std::string&) { return std::string("Emergency Call Ambulance"); }; }   // the menus' logo, font and title picture (look.h)
     std::vector<std::string> prepare_tags() override { return {}; }
     void prep_looked() override {}
     void attach(m3::Model3&) override {}
     void save_moved(const std::string&) override {}
-    void board_ready() override {}
-    void stop() override {}
+    void board_ready() override { menu_sound_.start(sh_->data_root + "/eca"); }
+    void stop() override { menu_sound_.stop(); }
 
     // ---- board life
     app::Link link() const override { return app::Link::NONE; }
@@ -148,7 +150,7 @@ public:
     void set_loaded(m3::Model3&) override {}
     void eeprom_in(m3::Model3& b, bool) override { backup_counters_ready(b); }
     void link_start(m3::Model3&) override {}
-    void music(int) override {}
+    void music(int m) override { menu_sound_.run(*sh_, m); }
     bool hold(m3::Model3&) override { return false; }
     bool booted(m3::Model3&) override { return true; }
     bool fast(m3::Model3&) override { return false; }
@@ -175,7 +177,10 @@ public:
     const void* graft_sheets(const m3::Scene*, const uint16_t*[2], std::shared_ptr<const void>&) override { return nullptr; }
 
     // ---- main thread
-    void frame_start(double) override {}
+    void frame_start(double) override {
+        const ui::Settings& st = sh_->settings;
+        menu_sound_.levels(float(st.music_volume) / 100.0f * sh_->fe.music_level(), float(st.sfx_volume) / 100.0f);
+    }
     bool frame_input(double) override { return true; }
     void screen_input(float, bool, bool, bool, ui::Input&) override {}
     void request(double) override {}
@@ -192,6 +197,8 @@ private:
     Rows rows_{lines_};
     std::atomic<int> shadows_{0};
     Headless headless_;
+    app::Shell* sh_ = nullptr;
+    MenuSound menu_sound_;
 };
 
 } // namespace siren

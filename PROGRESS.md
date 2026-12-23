@@ -46,7 +46,9 @@
 - **2026-12-23: the menus in the game's look**: its logo, the BEST OFFICERS letters and a title picture (the
   ambulance's jump at sunset), made from the player's ROMs at the first start (~20 s); a heart monitor
   across them, its beat moving. TECHNICAL 5.
-- **Next**: stage 3, sound, with the menus' music and sounds.
+- **2026-12-23: sound, first part**: how the program asks for its 22 tunes, the level against MAME, long runs, the menus'
+  tune and sounds (TECHNICAL 3). Open: the sounds of play against MAME or Supermodel; a Music setting that works in the game.
+- **Next**: stage 4, controls and settings.
 
 ## The stages (details: the maintainer's plan)
 

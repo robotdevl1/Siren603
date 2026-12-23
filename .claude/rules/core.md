@@ -13,4 +13,5 @@ paths:
 - A core change: made in `../core603` (`cmake -B build -DCORE_DIR=../core603`),
   checked with Cab603's tests and `tools/dev/regress.sh`, committed there,
   then the submodule here bumped. Another session may be working there:
-  `git -C ../core603 status` first.
+  `git -C ../core603 status` first. Its checks and ours take turns by
+  themselves (`out/check.lock` in the game's folder): a second waits.

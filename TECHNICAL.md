@@ -69,11 +69,52 @@ them itself, but not the coin counters.
   8: COIN ASSIGNMENTS, 11: BOOKKEEPING), TEST chooses. Coin setting 27 (0x1E0127
   = 0x1B) is handled apart, wanting Start (guess: free play).
 
-## 3. Sound (first look, 2026-12-22)
+## 3. Sound
 
-The SCSPs play (mean -24.6 dB, peak -8.0 dB over 73 s; not listened to). The
-wait MAME changes (0xD239C: a queue of 32 for the sound board, emptied by the
-sound interrupt) did not stick in runs with sound of 4200 and 4800 frames.
+### First look (2026-12-22)
+The SCSPs play. The wait MAME changes (0xD239C: a queue of 32 for the sound
+board, emptied by the sound interrupt) never stuck in our runs with sound: 30000
+frames of attract mode in one go, and 9600 of each of the four cases (2026-12-23).
+
+### The messages to the sound board (2026-12-23)
+- `sound_queue_put` (0xD239C) takes a 32-bit word; its low three bytes go out as
+  one MIDI-like message, `A0 group number` mostly. `FF` first of all (frame 63).
+  Found with `M3_LOG_UART=1`, counted over the attract mode and the four cases.
+- **`A0 10 nn` starts a tune**, nn 01-16 (hex; 22 tunes, 17-1F are silent, 00 too).
+  There is no music board: tunes and effects both come from the SCSPs.
+- When they were asked for: 09 the start screen after the coin; 08 the story
+  before a case; 01 driving (all four cases); 0E and 0F the arrival and what
+  follows; 03 the next scenes; 04, 0C, 15 the attract mode. The names of the
+  scenes are read off the frame numbers, not watched. 04, 08 and 09 play on for
+  110 s: they loop.
+- Before a tune: `A0 12 00, A0 14 01, A0 14 03, A0 11 04, A0 00 02, A0 12 00`
+  (guess: 11, 12, 14 stop their groups). With these after the reset the sound
+  board plays any tune or effect with no main board:
+  `M3_SOUND_ALONE="a0 12 00 a0 14 01 a0 14 03 a0 11 04 a0 00 02 a0 12 00|a0 10 09"
+  build/siren603_headless --seconds 20 --wav F`.
+- Effects are other groups (15-31): 24 04 at the coin; 31 00 and 21 04 when the
+  gas chooses at the start screen; 1D 0C a short tick. `A8 70 vv` comes nearly
+  every frame of a drive (guess: the engine or the siren following the car).
+
+### The level against MAME (2026-12-23)
+MAME's attract mode (75 s, `-wavwrite`) and ours, aligned by spectrum: at five
+places from 24 to 53 s MAME is 5.7-5.9 dB lower in all, and 5.1-6.6 dB in each of
+six bands from 60 Hz up. So the balance is the same and only the output's scale
+differs. Past 56 s the two could not be aligned: not compared (the effects of
+play neither). Ours peaks at 13797 of 32767 in 8.7 minutes: nothing clipped.
+
+### The menus' tune and sounds (`src/menu_sound.*`, 2026-12-23)
+- A second `SoundBoard` plays tune 09 in the menus, from its start each time, at
+  Settings' Music; the pause menu has the effects only.
+- Moving or changing a row is 1D 0C, choosing 31 00, Back 21 01, at Settings'
+  Effects. In the game's own mix 1D 0C is 16 dB under the tune and would not be
+  heard, so each effect is played once at the start (on a thread of its own),
+  kept, brought to one peak (7000) and mixed over the tune.
+- What the menus did comes from the core: `FrontEnd::did` (its TECHNICAL 2m4).
+- Checked in the window with a scripted walk: each step's effect was found in
+  `M3_AUDIO_WAV`'s recording by correlation, Play and Resume too. By numbers,
+  not by ear.
+- Settings' Music moves the menus' tune only: in the game tunes come with Effects.
 
 ## 4. The picture (2026-12-22)
 

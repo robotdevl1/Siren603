@@ -10,3 +10,6 @@ Report only pass or the first divergence.
 2. Whole runs: `core/tools/dev/jit_exact.sh 3600` (driving from ~2800; `EEPROM_eca` and
    `RACE` / `JIT_RACE` in `core603.conf`).
 3. A core change also: Cab603's own skill of this name and its `regress.sh`.
+
+Checks take turns in a folder (`flock` on `out/check.lock`): a second one waits and says
+whose run it waits for. Let it wait; do not delete the file.
