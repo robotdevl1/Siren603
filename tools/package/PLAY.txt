@@ -12,17 +12,23 @@ Run ./siren603.sh (fullscreen at first; the menu's Settings change it) or
 ./siren603.sh --game eca --no-menu: straight into the game, Esc quits: for
 Steam and other front ends (the first time, the ROMs screen comes first).
 It opens on the menu while the arcade board boots behind it; PLAY shows
-the board: insert a coin with 5, press 1 to start. Esc (or holding the
-pad's Start; while driving, just pressing it) opens the pause menu.
+the board: press 1 (the pad's Start) to start, no coin needed (Game options
+> Free play off: insert one with 5 first). Esc (or holding the pad's Start;
+while driving, just pressing it) opens the pause menu.
+The picture fills a wide screen, with the health, the patient and the
+dial at its sides; F9 goes back to the arcade's 4:3 shape.
 Settings > Display > Car shadows: the arcade's, or live ones.
 Settings > Sound > Siren: the sirens alone.
+Game options: the arcade's own settings (difficulty, metres or feet, the
+gear lever, the wheel's force, free play, attract sound), written into the
+board's EEPROM when it starts.
 
 Controls (the defaults; change them in the menu's Controls, or in
 save/settings.ini, which lists every one)
                       Keys                 Pad
   Steer               Left / Right         left stick
   Accelerate / brake  Up / Down            RT / LT
-  Shift up / down     A / Z                RB / LB
+  Shift up / down     A / Z                RB / LB   (manual gears, MT)
   Change view         V                    Y
   Start / coin        1 / 5                Start (tap) / Back
   Pause menu          Esc                  Start (hold; driving: press)
@@ -30,7 +36,10 @@ save/settings.ini, which lists every one)
   Widescreen on/off: F9      Fullscreen: F11       Picture: F12
 
 Wheels: the Controls screen takes a wheel's axes, pedals and buttons as
-you move them; ./siren603 --controllers lists what is connected.
+you move them; ./siren603 --controllers lists what is connected. A shifter
+with a gate: Game options > Gear lever > 4-speed, and Controls' Gear 1 to 4.
+Wheels get the force the game works out for its cabinet, pads a rumble in
+a crash; their strength is in Controls.
 
 The game's PowerPC code is translated to native code while it runs; the
 list of what was translated is kept in cache/ so the next start compiles
@@ -39,7 +48,7 @@ it at once. The first seconds after a start can be slower.
 Saves (the cabinet's EEPROM and backup RAM: records, test-menu settings)
 are kept in save/.
 
-Needs a Vulkan 1.3 driver (Mesa or the GPU maker's) and glibc 2.39+.
+Needs a Vulkan 1.3 driver (Mesa or the GPU maker's) and glibc 2.38+.
 ./siren603-log.sh starts the game the same way and writes how long its
 pictures take to logs/ (from Steam's Gaming mode too: add that file to Steam).
 

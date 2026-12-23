@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A portable Linux build of Siren603 (the program on core603): built inside
 # an Ubuntu 24.04 container and packaged to copy to any Linux with glibc
-# 2.39 or newer (Bazzite, SteamOS, Fedora, Ubuntu 24.04...). SDL3 and the
+# 2.38 or newer (Bazzite, SteamOS, Fedora, Ubuntu 24.04...). SDL3 and the
 # C++ runtime go inside the program; the window, sound, gamepads and the
 # Vulkan driver are found at run time.
 #
