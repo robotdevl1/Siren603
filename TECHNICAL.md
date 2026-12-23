@@ -561,7 +561,12 @@ the ROMs taken, letters, title picture and logo made, the menu and the first cas
 The core's template (`core/android/`) with our part: id `org.siren603`, an empty `SirenActivity`, the name, and an icon of our own drawing
 (a heart monitor's trace). `core/tools/build_android.sh --app` built it with no change to our code or the core's (2 min on the laptop
 the first time): `build-android-app/siren603.apk`, 2.9 MB, debug-signed. `check_sharing.py` finds no game bytes in it.
-- On the maintainer's Pixel 3 (Android 12+, SDK 31 at least): installs, starts and makes `roms/ data/ save/ cache/`. The phone was locked, and the app
-  then waits for a surface before it takes the ROMs (the core's TECHNICAL 17), so **the import, a picture, speed and sound are not seen yet**.
+- On the maintainer's Pixel 3 (Adreno 630, Vulkan 1.1), from a fresh install: the five files made from the zip the same (md5) as the laptop's; letters, title
+  picture and logo made in a few minutes, once; title, main menu, ambulance select and the first case's scenes and drive look right, the HUD at the sides (2160x1080);
+  free play from the first start.
+- Speed, 4200 frames into the first case's drive: 96.4% of arcade speed the first time, 97.3% the second (board 31.7 s of 75.0; 4381 pictures, 2817 of them smooth motion's).
+- HOME and back in the select: the board held and the EEPROM saved at frame 957, then on from there; the sound's stream started, paused, started (`dumpsys audio`).
+- Not checked: the sound by ear, a pad, the later cases, the zip through "Choose zips...". Locked, the app waits for a surface before it takes the ROMs.
 - Test: `adb push roms/eca.zip /sdcard/Android/data/org.siren603/files/roms/` (after a first start, which makes the folder), then
   `adb shell am start -n org.siren603/.SirenActivity`; `log.txt` is in `files/`.
+  A scripted run: `... --es args "'--frames 4200 --press 700:start,1000-1010:gas,2750-9999:gas'"` (just these quotes; the speed is the log's last line).

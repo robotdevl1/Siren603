@@ -9,7 +9,7 @@ It holds no part of the game: you need your own ROM zip, MAME's `eca.zip`, in
 `tools/build_ubuntu24.sh` (Docker or Podman) makes `dist/Siren603.tar.gz`.
 How to play it: `tools/package/PLAY.txt`.
 
-Android (not played yet, only built and started): `core/tools/build_android.sh --app`
+Android (early: tried on a Pixel 3, 97% of full speed in the first case): `core/tools/build_android.sh --app`
 makes `build-android-app/siren603.apk` for Android 12 or newer on ARM64 with
 Vulkan 1.1. You need a game pad. Install it, start it, and pick your `eca.zip`
 with **Choose zips…** on the ROMs screen.
