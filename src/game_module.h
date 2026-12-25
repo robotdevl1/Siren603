@@ -137,6 +137,10 @@ inline bool driving(const m3::Model3& b) {
 }
 
 struct Headless : app::HeadlessGame {
+    NewsPlace news;   // the news line for a wide picture (wide.h)
+    std::shared_ptr<NewsPlace> news_shown = std::make_shared<NewsPlace>();
+    void after_frame(m3::Model3& b) override { news.frame(b); }
+    const uint32_t* overlay(m3::Model3&, int) override { *news_shown = news; return nullptr; }   // (called before each picture)
     Driver driver;   // --drive and the like (tests)
     int shadows = 0;   // --live-shadows
     bool print_force = false;   // --print-force
@@ -189,7 +193,7 @@ public:
     void cabinet(const ui::ActionState& a, m3::Inputs& in) override { cabinet_.inputs(a, in, four_speed_); }
     ui::GameLines* lines() override { return &lines_; }
     ui::GameRows* rows() override { return &rows_; }
-    std::unique_ptr<m3::WideLayout> wide_layout() override { return std::make_unique<Wide>(); }
+    std::unique_ptr<m3::WideLayout> wide_layout() override { return std::make_unique<Wide>(headless_.news_shown); }
     void render_flags() override { shadows_ = lines_.car_shadows; }   // read by the scene thread's next walk
     void prepare(app::Shell& s) override { sh_ = &s; arcade_changed(); s.fe.did = [this](ui::FrontEnd::Did d) { menu_sound_.did(d); }; s.prep.logo_board = siren::logo_board(); s.prep.title = [](const std::string&) { return std::string("Emergency Call Ambulance"); }; }   // the menus' logo, font and title picture (look.h)
     std::vector<std::string> prepare_tags() override { return {}; }
@@ -227,6 +231,7 @@ public:
         four_speed_ = b.ram[LEVER_SETTING] == 1;
         wheel_.frame(b, d);
         new_cabinet(b);
+        news_.frame(b);
     }
     void scene(m3::Model3&, m3::Scene& s) override { live_shadows(s, shadows_); }
     std::string slow_status(m3::Model3&) override { return ""; }
@@ -235,14 +240,17 @@ public:
     void dump(FILE*, m3::Model3&, const m3::Scene*) override {}
     bool audio(m3::Model3&, int) override { return false; }
     void sheets(m3::Model3&, app::SheetCopy&, bool) override {}
-    std::unique_ptr<app::FrameExtra> new_extra() override { return std::make_unique<app::FrameExtra>(); }
-    void publish(m3::Model3&, m3::TileMem&, app::FrameExtra*) override {}
+    std::unique_ptr<app::FrameExtra> new_extra() override { return std::make_unique<Extra>(); }
+    void publish(m3::Model3&, m3::TileMem&, app::FrameExtra* e) override { static_cast<Extra*>(e)->news = news_; }
 
     // ---- the picture
     int layers_key(int) override { return 0; }
     void below(const app::FrameExtra*, const m3::Scene*, uint32_t*, int, int) override {}
     void above(const app::FrameExtra*, uint32_t*, int) override {}
-    const uint32_t* overlay(const app::FrameExtra*, int) override { return nullptr; }
+    const uint32_t* overlay(const app::FrameExtra* e, int) override {   // (called before the layers are given to the renderer)
+        if (e) *headless_.news_shown = static_cast<const Extra*>(e)->news;
+        return nullptr;
+    }
     const void* graft_sheets(const m3::Scene*, const uint16_t*[2], std::shared_ptr<const void>&) override { return nullptr; }
 
     // ---- main thread
@@ -271,6 +279,8 @@ public:
     bool pad_selecting() override { return false; }
 
 private:
+    struct Extra : app::FrameExtra { NewsPlace news; };   // with each published frame
+
     // a new cabinet's first power on: once the game has written its own settings
     // the board starts again with ours in them (free play), so the first start is
     // as the later ones (TECHNICAL 2 "The game's settings")
@@ -287,6 +297,7 @@ private:
         sh_->restart = true;
     }
 
+    NewsPlace news_;   // the game thread's
     Lines lines_;
     Rows rows_{lines_};
     std::atomic<int> shadows_{0};

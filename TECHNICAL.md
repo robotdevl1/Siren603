@@ -166,9 +166,9 @@ play neither). Ours peaks at 13797 of 32767 in 8.7 minutes: nothing clipped.
 ### The menus' tune and sounds (`src/menu_sound.*`, 2026-12-23)
 - A second `SoundBoard` plays tune 09 in the menus, from its start each time, at
   Settings' Music; the pause menu has the effects only.
-- Moving or changing a row is 1D 0C, choosing 21 05 (31 00 at first), Back 21 01, at Settings'
-  Effects. In the game's own mix 1D 0C is 16 dB under the tune and would not be
-  heard, so each effect is played once at the start (on a thread of its own),
+- Moving or changing a row is 1D 0C, at Settings' Effects. Choosing and Back are silent since 2026-12-25 (the maintainer: annoying; they were
+  21 05 and 21 01). Checked in the window, the tune off: a recording of Down, Return, Escape, Down has sound at the two Downs only. In the game's own mix 1D 0C is 16 dB under the tune and would not be
+  heard, so the effect is played once at the start (on a thread of its own),
   kept, brought to one peak (7000) and mixed over the tune.
 - What the menus did comes from the core: `FrontEnd::did` (its TECHNICAL 2m4).
 - Checked in the window with a scripted walk: each step's effect was found in
@@ -506,14 +506,33 @@ One coin at 700, the gas at 1000-1010 (AT), the scenes play, driving from
   496 at depth 1 in a whole-screen viewport; unused ones are kept behind the eye (depth -99950). `FullWidth::built`
   makes them three times as wide (enough for 32:9); at 4:3 what is added falls outside the picture. Live shadows' extras
   build on it.
-- **The news line's text** goes round every 512 pixels with old letters past the arcade's edge: it stays cut to the
-  496 columns, over a bar of the whole width. The select's title band (black, a white line under it) goes on to the side:
+- **The news line** runs the whole width (next heading). The select's title band (black, a white line under it) goes on to the side:
   a row whose first 24 pixels are one solid colour.
 - **Checked**: 44 frames of case 1 and the attract mode at 496x384, and 6 with live shadows, the same to the byte as before,
   the menus' title picture too; wide, a picture every 10 frames of case 1 and of 9000 frames of attract mode, searched for
   upright seams at the old edges (six found, all scenery), and 65 frames of cases 2 to 4; 21:9 and 32:9; the window at 960x540.
 - **Open, small**: things the game made only as wide as its own picture end inside a wide one: the clouds in the fourth
   case's plane scene (22850), the attract mode's two faces (8700, the sides black).
+
+### Whole words and the news line across a wide picture (2026-12-25)
+
+The maintainer saw the words at a case's start torn apart, and the news line ending at the arcade's sides.
+
+- **The above layers' parts** (saved frames, each tile layer drawn alone): layer 0 the figures and all words, 2 the frames
+  and "Go!", 1 the news line alone.
+- **The words of the middle reach into the HUD's boxes**: at a case's start from x 50 to 483 ("Hurry to the Rendezvous
+  point!"), over the first box's cut at 148. Measured in the layers of all four cases (a picture every 10 frames, 2090 at the
+  wheel): a line's letters are at most 9 columns apart, the HUD's own pieces 19 or more from any word. So on each run
+  of lines used in the middle, what joins it with gaps of up to 14 stays (`Wide::find_words`).
+- **READY's Y lies over the patient's frame** (x 332-341, lines 86-125): its pixels stay with the word, and the frame's side
+  is made good from line 79 (`take_ready`). Known by column 331, which nothing else uses ("if you crash again." ends at 327).
+- **The news line's scroll**: layer 1's register goes 2 to 16 by 2 a frame, then the program moves the tiles by two columns; 0:
+  no news. `NewsPlace` counts it every frame. The program writes a letter only as it comes in, so the text to the right of the
+  arcade's edge does not exist yet: the newest letter is put at the wide picture's right edge instead, and what has left the
+  496 columns is kept (2048) and goes on to the left. At 16:9 a letter so stands 83 columns further right than in the arcade.
+- In the headless tool the kept part is only what earlier shots saw: for a whole line give shots at most 240 frames apart.
+- **Checked**: 331 pictures of case 1 at 496x384 and 357 of the attract mode wide, the same to the byte as before; the starts and
+  scenes of cases 1 to 4 wide, case 1 at 32:9, looked at; the window at three times the speed (pictures skipped), the line whole.
 
 ## 5. The menus in the game's look (`src/look.*`, `src/menu_font.cpp`, 2026-12-23)
 

@@ -28,7 +28,7 @@ public:
     void run(app::Shell& sh, int mode);
 
 private:
-    enum { MOVE, CHOOSE, BACK, EFFECTS };
+    enum { MOVE, EFFECTS };   // choosing and Back are silent (the maintainer)
     static constexpr int TUNE = 0x09;   // the start screen's, after the coin; it loops
     void take_effects();
 

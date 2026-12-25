@@ -56,6 +56,8 @@
   (TECHNICAL 2). Open: the force by hand on a real wheel; what it sends the cabinet's other parts.
 - **2026-12-23: widescreen** (stage 5): at the wheel the HUD stands at the sides, the monitor and the turn signs in the middle; the scenes'
   bars, flashes and fades reach across the picture (TECHNICAL 4 "The wide picture").
+- **2026-12-25: wide, the words at a case's start stay whole and the news line runs the whole width** (TECHNICAL 4); the menus' choose and
+  Back sounds removed (TECHNICAL 3).
 - **2026-12-23: a Windows package** (`core/tools/build_windows.sh --package`: `dist/Siren603-win64.zip`): the same as Linux's to the byte
   under Wine (TECHNICAL 6); not on a real Windows PC yet. PLAY.txt for both as the game is today; free play from the very first start.
 - **2026-12-23: an Android app** (`src/android/`, `core/tools/build_android.sh --app`): plays the first case on a Pixel 3 at 97% of arcade speed
