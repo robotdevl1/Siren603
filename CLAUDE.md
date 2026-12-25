@@ -30,7 +30,7 @@ Local paths and folders off limits: @CLAUDE.local.md
   `../Reel603` are ours: use their code and docs freely.
 - The core names no game: what is only this game's goes in `src/`, through the
   hooks. A core change is committed in core603 first (checked against Cab603:
-  its tests and `tools/dev/regress.sh`), then the submodule bumped.
+  its tests and `tools/dev/regress.sh`), then the submodule bumped: "Keeping core603 in sync".
 - Commits as `robotdevl1 <360178232+robotdevl1@users.noreply.github.com>`
   (set in this repository's git config; the machine's global one is **not** it).
   Never anything naming the maintainer. MIT, holder "robotdevl1".
@@ -77,6 +77,19 @@ ctest --test-dir build                      # the core's tests
 tools/build_ubuntu24.sh                     # dist/Siren603.tar.gz for other Linux machines (3 min the first time); --with-data: the ROMs' data in it, never shared
 core/tools/build_windows.sh --package       # dist/Siren603-win64.zip; checked under Wine: core/tools/dev/win_check.sh [import|race|jit|kept|window]
 ```
+
+## Keeping core603 in sync
+
+(The maintainer, 2026-12-25; in full: `core/CLAUDE.md`, the section of that name.)
+- **At the start of a task that changes code**: `git -C core status -sb; git -C core fetch -q; git -C core log --format='%h %s%n%b' HEAD..origin/main | grep -v '^$' | head -40`.
+  Behind: bump first (`git -C core checkout main && git -C core merge --ff-only origin/main`),
+  do what its `Games:` lines ask, build, run ctest and `check-exact`, commit the bump alone.
+  Checks fail and it is no quick fix: go back to the old pin, say so in the hand-over, go on.
+  Not for a docs-only task, not in the middle of a task, not just before a release.
+- **A core change**: from `origin/main`, checked, committed and **pushed to core603 in
+  the same session without asking**; then the bump here. Never leave a core commit only on this machine.
+- **Pushing this repository** stays the maintainer's call, core603 always first: its pin must be on
+  GitHub. `git config push.recurseSubmodules check` (set here; set it in a new clone) refuses otherwise.
 
 ## How to work
 
