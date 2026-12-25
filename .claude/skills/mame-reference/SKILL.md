@@ -59,6 +59,6 @@ Three cases to the fourth's start (~480 s: in the background, alone): add
 scenes after the arrival are logged), `--end 27430`; `sm_pairs.sh .. case3.press OUT
 --hold-health 16390`. All four cases to the ranking (~750 s): lines 2 and 3 as above, then
 `,../lines/case4.line@25160,../lines/case4.line@90000`, `--end 43030`; `case4.press OUT
---hold-health 16390,25160`. `--shots` must be multiples of 60 (the log's frames). Our own pictures for comparing: `--no-bloom` (on by default in
-the headless tool; `sm_pairs.sh` passes it). The car swerves at once: a keyboard may show as the first
+--hold-health 16390,25160`. `--shots` must be multiples of 60 (the log's frames). Our own pictures for comparing: without `--bloom` (off by default in
+the headless tool since core603 c3be3af). The car swerves at once: a keyboard may show as the first
 joystick (`/dev/input/js0`); see TECHNICAL 4 "A case started at once", also for a case without those before it.

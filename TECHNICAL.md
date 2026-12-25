@@ -354,10 +354,10 @@ Supermodel is the reference for this game's effects.
 
 ### The lamps' light on the road: the tool's bloom (2026-12-23)
 - The yellow pools under the street lamps were burnt out to white in our pictures,
-  even yellow in Supermodel's. It was `siren603_headless`: bloom is **on** by
-  default there (`RenderSettings`), off in the window. Without it the pool's
+  even yellow in Supermodel's. It was `siren603_headless`: bloom was **on** by
+  default there until core603 c3be3af (2026-12-25; now off, `--bloom` asks for it), off in the window. Without it the pool's
   middle at 16973 is 227 232 185 against 233 237 195, the road's mean difference
-  28, not 58. `sm_pairs.sh` now passes `--no-bloom`; do so for any comparison.
+  28, not 58. `sm_pairs.sh` passes `--no-bloom`, no longer needed.
 - Ruled out on the way: light past white, the spotlight, stacked cards (one card,
   tex0 0xE912C, at most 14/15 opaque), a node's fade by distance (all 1 there),
   microtextures (none in the scene). Earlier pairs were made with bloom on.
